@@ -1,0 +1,21 @@
+version: "3.7"
+
+networks:
+  presto-network:
+    driver: bridge
+
+services:
+  apollo-server:
+    build:
+      context: .
+      dockerfile: docker-configuration/apollo-server/Dockerfile
+    restart: on-failure
+    volumes:
+      - ./apollo-server:/app/apollo-server
+      - /app/apollo-server/node_modules
+    ports:
+      - "4005:4005"
+    depends_on:
+      - postgresql
+    networks:
+      - presto-network
