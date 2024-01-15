@@ -6,7 +6,7 @@ We'll use the following tools and technologies:
 - [Docker Compose](https://docs.docker.com/compose/)
 - [PostgreSQL](https://www.postgresql.org/)
 - [PostGIS](https://postgis.net/)
-- [Adminer](https://www.adminer.or
+- [Adminer](https://www.adminer.org)
 - [GraphQL](https://graphql.org/)
 - [Prisma](https://www.prisma.io/)
 - [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
