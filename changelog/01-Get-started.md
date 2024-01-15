@@ -205,9 +205,7 @@ alias @npm="docker-compose exec apollo-server npm"
 
 Using `@npm` is now equivalent to using `npm` inside the container, but can be down at the root of the project to install the dependencies of the Apollo Server application.
 
+---
 
-
-
-
-
-
+We should now have all the necessary tools to start the Apollo Server application (without the database). 
+We'll see how to create an Apollo Server application in the next section.
