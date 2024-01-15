@@ -4,7 +4,7 @@
 
 We'll set up Apollo Server with TypeScript in `src/types.ts`.
 
-## 1. Define your GraphQL schema
+## 1. Define our GraphQL schema
 
 Before we start the Apollo Server, we need to define the GraphQL schema. 
 This schema will be required in the configuration object used to instantiate the Apollo Server.
@@ -640,3 +640,7 @@ Math.floor((new Date().getTime() - new Date(birthdate).getTime()) / 31557600000)
 ```
 
 </details>
+
+---
+
+We know how to use Apollo Server (with TypeScript) with a simple array of people. In the next section, we'll see how to use Apollo Server with a database, using Prisma, in a more realistic use case.
