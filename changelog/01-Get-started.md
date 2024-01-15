@@ -45,10 +45,11 @@ Then, we create a `src/index.ts` file to start the Apollo Server.
 touch src/index.ts
 ```
 
-We install the necessary dependencies for TypeScript.
+We install the necessary dependencies for TypeScript. 
+We'll use [`tsx`](https://www.npmjs.com/package/tsx) to watch the TypeScript files while developing.
 
 ```bash
-npm install --save-dev typescript @types/node
+npm install --save-dev tsx typescript @types/node
 ```
 
 Next, we create a `tsconfig.json` file to configure TypeScript.
@@ -77,7 +78,7 @@ touch tsconfig.json
 
 </details>
 
-Finally, we update the `package.json` file to add the `start` script.
+Finally, we update the `package.json` file to add the `compile`, `start` and `watch` scripts.
 
 <details>
 <summary>package.json</summary>
@@ -90,7 +91,8 @@ Finally, we update the `package.json` file to add the `start` script.
   "main": "index.js",
   "scripts": {
     "compile": "tsc",
-    "start": "npm run compile && node ./dist/index.js"
+    "start": "npm run compile && node ./dist/index.js",
+    "watch": "tsx watch ./src/index.ts"
   },
   "keywords": [],
   "author": "",
@@ -102,10 +104,10 @@ Finally, we update the `package.json` file to add the `start` script.
   },
   "devDependencies": {
     "@types/node": "^20.11.1",
+    "tsx": "^4.7.0",
     "typescript": "^5.3.3"
   }
 }
-
 ```
 
 </details>
@@ -138,43 +140,18 @@ networks:
     driver: bridge
 
 services:
-    postgresql:
-        # Postgres image with PostGIS extension for geospatial data:
-        image: postgis/postgis
-        restart: always
-        env_file:
-            - ./.env
-        ports:
-            - "5432:5432"
-        volumes:
-            - postgresql-data:/var/lib/postgresql/data
-        networks:
-          - presto-network
-    adminer:
-        image: adminer
-        ports:
-            - "8080:8080"
-        depends_on:
-            - postgresql
-        networks:
-          - presto-network
-    apollo-server:
-      build:
-        context: .
-        dockerfile: docker-configuration/apollo-server/Dockerfile
-      restart: on-failure
-      volumes:
-        - ./apollo-server:/app/apollo-server
-        - /app/apollo-server/node_modules
-      ports:
-        - "4005:4005"
-      depends_on:
-        - postgresql
-      networks:
-        - presto-network
-      
-volumes:
-    postgresql-data:
+  apollo-server:
+    build:
+      context: .
+      dockerfile: docker-configuration/apollo-server/Dockerfile
+    restart: on-failure
+    volumes:
+      - ./apollo-server:/app/apollo-server
+      - /app/apollo-server/node_modules
+    ports:
+      - "4005:4005"
+    networks:
+      - presto-network
 ```
 
 </details>
@@ -189,18 +166,46 @@ FROM node:lts-alpine3.18
 
 WORKDIR /app/apollo-server
 
+# The package.json file is copied separately to avoid re-installing dependencies (using the cache).
+# It could happen if the source code changes but not the dependencies.
 COPY ./apollo-server/package.json ./
-
 RUN npm install
 
 COPY ./apollo-server ./
 
 EXPOSE 4005
 
-CMD ["npm", "start", "--host", "0.0.0.0"]
+CMD ["npm", "run", "watch", "--host", "0.0.0.0"]
 ```
 
 </details>
+
+We can now start the Apollo Server service.
+
+```bash
+docker-compose up -d
+```
+
+The `-d` option allows to run the containers in the background. It can be omited to see the logs of the containers in real time. If you use the `-d` option, you can see the logs of the containers with the following command:
+
+```bash
+docker-compose logs -f
+```
+
+The `-f` option allows to follow the logs in real time.
+
+### Bonus: Using an alias to run `npm` commands inside the container
+
+We can create an alias to be able to install the dependencies of the Apollo Server project directly inside the container.
+
+```bash
+alias @npm="docker-compose exec apollo-server npm"
+```
+
+Using `@npm` is now equivalent to using `npm` inside the container, but can be down at the root of the project to install the dependencies of the Apollo Server application.
+
+
+
 
 
 

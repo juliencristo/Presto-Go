@@ -15,7 +15,5 @@ services:
       - /app/apollo-server/node_modules
     ports:
       - "4005:4005"
-    depends_on:
-      - postgresql
     networks:
       - presto-network
