@@ -337,7 +337,7 @@ const resolvers = {
 Explanations:
 - The `person` query is added to the `Query` type in the GraphQL schema. It takes an `id` argument of type `Int!` (required integer).
 - The `person` resolver takes the `id` argument and returns the person with the corresponding `id` (or `undefined` if no person is found). 
-- 
+
 The `parent`, `context` and `info` arguments are not used in this resolver. We'll use them later. Therefore, we could simplify the resolver by removing these arguments.
 
 <details>
