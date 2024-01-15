@@ -1,0 +1,32 @@
+# Presto' et Presto'Go
+
+## Tools and technologies used
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [PostGIS](https://postgis.net/)
+- [Adminer](https://www.adminer.org)
+- [GraphQL](https://graphql.org/)
+- [Prisma](https://www.prisma.io/)
+- [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
+- [TypeScript](https://www.typescriptlang.org/)
+
+## Challenges
+- Day 1 (Coming soon...)
+- Day 2 (Coming soon...)
+- Day 3 (Coming soon...)
+
+---
+
+## Compétences visées
+- [ ] CP 1 : Installer et configurer son environnement de travail en fonction du projet
+- [ ] CP 2 : Développer des interfaces utilisateur
+- [ ] CP 3 : Développer des composants métier
+- [ ] CP 4 : Contribuer à la gestion d’un projet informatique
+- [ ] CP 5 : Analyser les besoins et maquetter une application
+- [ ] CP 6 : Définir l’architecture logicielle d’une application
+- [ ] CP 7 : Concevoir et mettre en place une base de données relationnelle
+- [ ] CP 8 : Développer des composants d’accès aux données SQL et NoSQL
+- [ ] CP 9 : Préparer et exécuter les plans de tests d’une application
+- [ ] CP 10 : Préparer et documenter le déploiement d’une application
+- [ ] CP 11 : Contribuer à la mise en production dans une démarche DevOps
