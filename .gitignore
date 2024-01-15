@@ -1,0 +1,6 @@
+.idea/
+.vscode/
+
+# Node.js (with TypeScript)
+node_modules/
+dist/

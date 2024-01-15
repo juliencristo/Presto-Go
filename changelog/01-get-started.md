@@ -1,0 +1,207 @@
+# 01 - Get started
+
+### Tools and technologies
+We'll use the following tools and technologies:
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [PostGIS](https://postgis.net/)
+- [Adminer](https://www.adminer.or
+- [GraphQL](https://graphql.org/)
+- [Prisma](https://www.prisma.io/)
+- [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
+- [TypeScript](https://www.typescriptlang.org/)
+
+> [Prisma: Documentation](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-postgresql)
+> [Apollo Server: Documentation](https://www.apollographql.com/docs/apollo-server/getting-started)
+
+## 1. Initialize a Node.js project with Apollo Server
+
+### 1.1. Initialize a Node.js project with Apollo Server
+
+First, we initialize a Node.js project in the `apollo-server` folder.
+
+```bash
+cd apollo-server
+npm init --yes && npm pkg set type="module"
+```
+
+The project directory now contains a package.json file.
+We install the necessary dependencies for Apollo Server.
+
+```bash
+npm install @apollo/server graphql
+```
+
+### 1.2. Set up with TypeScript
+
+First, we create a `src` folder to store the TypeScript code.
+```bash
+mkdir src
+```
+
+Then, we create a `src/index.ts` file to start the Apollo Server.
+```bash
+touch src/index.ts
+```
+
+We install the necessary dependencies for TypeScript.
+
+```bash
+npm install --save-dev typescript @types/node
+```
+
+Next, we create a `tsconfig.json` file to configure TypeScript.
+
+```bash
+touch tsconfig.json
+```
+
+<details>
+<summary>tsconfig.json</summary>
+
+```json
+{
+  "compilerOptions": {
+    "rootDirs": ["src"],
+    "outDir": "dist",
+    "lib": ["es2020"],
+    "target": "es2020",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "types": ["node"]
+  }
+}
+```
+
+</details>
+
+Finally, we update the `package.json` file to add the `start` script.
+
+<details>
+<summary>package.json</summary>
+
+```json
+{
+  "name": "apollo-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "compile": "tsc",
+    "start": "npm run compile && node ./dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@apollo/server": "^4.10.0",
+    "graphql": "^16.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.1",
+    "typescript": "^5.3.3"
+  }
+}
+
+```
+
+</details>
+
+## 2. Create a Docker Compose file
+
+We'll use 3 services:
+- A database: Postgres with PostGIS extension
+- A database management tool: Adminer
+- A GraphQL application server: Apollo Server
+
+We'll start by creating only the GraphQL application server. The two other services will be added later in the project.
+
+We'll create a `docker-compose.yml` file at the root of the project.
+
+> ⚠️ If you are in the `apollo-server` folder, go back to the root of the project.
+
+```bash
+touch docker-compose.yml
+```
+
+<details>
+<summary>docker-compose.yml</summary>
+
+```yml
+version: "3.7"
+
+networks:
+  presto-network:
+    driver: bridge
+
+services:
+    postgresql:
+        # Postgres image with PostGIS extension for geospatial data:
+        image: postgis/postgis
+        restart: always
+        env_file:
+            - ./.env
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgresql-data:/var/lib/postgresql/data
+        networks:
+          - presto-network
+    adminer:
+        image: adminer
+        ports:
+            - "8080:8080"
+        depends_on:
+            - postgresql
+        networks:
+          - presto-network
+    apollo-server:
+      build:
+        context: .
+        dockerfile: docker-configuration/apollo-server/Dockerfile
+      restart: on-failure
+      volumes:
+        - ./apollo-server:/app/apollo-server
+        - /app/apollo-server/node_modules
+      ports:
+        - "4005:4005"
+      depends_on:
+        - postgresql
+      networks:
+        - presto-network
+      
+volumes:
+    postgresql-data:
+```
+
+</details>
+
+The `docker-compose.yml` file use a Dockerfile to build the Apollo Server image.
+
+<details>
+<summary>docker-configuration/apollo-server/Dockerfile</summary>
+
+```Dockerfile
+FROM node:lts-alpine3.18
+
+WORKDIR /app/apollo-server
+
+COPY ./apollo-server/package.json ./
+
+RUN npm install
+
+COPY ./apollo-server ./
+
+EXPOSE 4005
+
+CMD ["npm", "start", "--host", "0.0.0.0"]
+```
+
+</details>
+
+
+
+
