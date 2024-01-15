@@ -9,13 +9,14 @@ We'll use the following tools and technologies:
 - [Adminer](https://www.adminer.org)
 - [GraphQL](https://graphql.org/)
 - [Prisma](https://www.prisma.io/)
+> [Prisma: Start from scratch](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-postgresql)
 - [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
+> [Apollo Server: Getting started](https://www.apollographql.com/docs/apollo-server/getting-started)
 - [TypeScript](https://www.typescriptlang.org/)
 
-> [Prisma: Documentation](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases-typescript-postgresql)
-> [Apollo Server: Documentation](https://www.apollographql.com/docs/apollo-server/getting-started)
-
 ## 1. Initialize a Node.js project with Apollo Server
+
+💡 Despite minor differences, the following steps follow the [Apollo Server: Getting started](https://www.apollographql.com/docs/apollo-server/getting-started) guide.
 
 ### 1.1. Initialize a Node.js project with Apollo Server
 
@@ -59,7 +60,7 @@ touch tsconfig.json
 ```
 
 <details>
-<summary>tsconfig.json</summary>
+<summary><code>tsconfig.json</code></summary>
 
 ```json
 {
@@ -81,7 +82,7 @@ touch tsconfig.json
 Finally, we update the `package.json` file to add the `compile`, `start` and `watch` scripts.
 
 <details>
-<summary>package.json</summary>
+<summary><code>package.json</code></summary>
 
 ```json
 {
@@ -123,14 +124,14 @@ We'll start by creating only the GraphQL application server. The two other servi
 
 We'll create a `docker-compose.yml` file at the root of the project.
 
-> ⚠️ If you are in the `apollo-server` folder, go back to the root of the project.
+> ⚠️ If you are (within your terminal) in the `./apollo-server` folder, go back to the root of the project.
 
 ```bash
 touch docker-compose.yml
 ```
 
 <details>
-<summary>docker-compose.yml</summary>
+<summary><code>docker-compose.yml</code></summary>
 
 ```yml
 version: "3.7"
@@ -159,7 +160,7 @@ services:
 The `docker-compose.yml` file use a Dockerfile to build the Apollo Server image.
 
 <details>
-<summary>docker-configuration/apollo-server/Dockerfile</summary>
+<summary><code>docker-configuration/apollo-server/Dockerfile</code></summary>
 
 ```Dockerfile
 FROM node:lts-alpine3.18
