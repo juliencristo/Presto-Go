@@ -4,7 +4,7 @@
 
 We'll set up Apollo Server with TypeScript in `src/index.ts`.
 
-# 1. Define your GraphQL schema
+## 1. Define your GraphQL schema
 
 Before we start the Apollo Server, we need to define the GraphQL schema. 
 This schema will be required in the configuration object used to instantiate the Apollo Server.
@@ -39,7 +39,7 @@ Explanations:
 - The `Person` type defines the queryable fields for every person in our data source. We note that the `partner` field is of type `Person`. This is a recursive type. It means that a person can have a partner which is also a person.
 - The `Query` type is special: it lists all the available queries that clients can execute, along with the return type for each. In this case, the `people` query returns an array of zero or more person (defined above as `Person`).
 
-# 2. Start the Apollo Server
+## 2. Start the Apollo Server
 
 Now that we have defined the GraphQL schema, we can start the Apollo Server.
 
@@ -81,7 +81,7 @@ By visiting [http://localhost:4005](http://localhost:4005), we should see a play
 
 For now, the `people` query available in the playground, with the different field associated with a `Person`. It returns `null`.
 
-# 3. Hello World!
+## 3. Hello World!
 
 Before adding a data source, let's add a schema and resolver to the `Query` type to return a "Hello World!" message.
 
