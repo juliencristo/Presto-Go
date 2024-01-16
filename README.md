@@ -8,6 +8,7 @@
 - [Adminer](https://www.adminer.org)
 - [GraphQL](https://graphql.org/)
 - [Prisma](https://www.prisma.io/)
+- [Prisma Studio](https://www.prisma.io/studio)
 - [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
 - [TypeScript](https://www.typescriptlang.org/)
 
