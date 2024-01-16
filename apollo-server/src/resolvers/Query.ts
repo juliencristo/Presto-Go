@@ -8,9 +8,11 @@ export default {
     people.find((person) => person.id === id),
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
-  restaurants: () => null,
-  managers: () => null,
-  cities: () => null,
-  cuisines: () => null,
-
+  /*
+  @TODO: Implement the following resolvers:
+  restaurants: () => throw new Error("Not implemented"),
+  managers: () => throw new Error("Not implemented"),
+  cities: () => throw new Error("Not implemented"),
+  cuisines: () => throw new Error("Not implemented")
+  */
 };
