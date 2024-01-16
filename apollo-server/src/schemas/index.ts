@@ -9,7 +9,7 @@ type Person {
     age: Int!
     partner: Person!
 }
-a
+
 # The "Query" type is special: it lists all of the available queries that clients can execute, along with the return type for each. In this case, the "people" query returns an array of zero or more Person (defined above).
 type Query {
     hello: String!
