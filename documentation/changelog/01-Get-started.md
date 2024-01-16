@@ -2,20 +2,6 @@
 
 > 💡 Despite minor differences, the following steps follow the [Get started with Apollo Server](https://www.apollographql.com/docs/apollo-server/getting-started) guide.
 
-### Tools and technologies
-We'll use the following tools and technologies:
-- [Docker](https://www.docker.com/)
-- [Docker Compose](https://docs.docker.com/compose/)
-- [PostgreSQL](https://www.postgresql.org/)
-- [PostGIS](https://postgis.net/)
-- [Adminer](https://www.adminer.org)
-- [GraphQL](https://graphql.org/)
-- [Prisma](https://www.prisma.io/)
-> [Set up Prisma](https://www.prisma.io/docs/getting-started/setup-prisma)
-- [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
-> [Get started with Apollo Server](https://www.apollographql.com/docs/apollo-server/getting-started)
-- [TypeScript](https://www.typescriptlang.org/)
-
 ## 1. Initialize a Node.js project with Apollo Server
 
 ### 1.1. Initialize a Node.js project with Apollo Server

@@ -1,4 +1,4 @@
-# Presto' et Presto'Go
+# Presto'Go
 
 ## Tools and technologies used
 - [Docker](https://www.docker.com/)
