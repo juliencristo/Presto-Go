@@ -1,0 +1,9 @@
+type Query {
+    hello: String!
+    people: [Person],
+    person(id: Int!): Person
+    restaurants: [Restaurant!]!
+    managers: [Manager!]!
+    cities: [City!]!
+    cuisines: [Cuisine!]!,
+}
