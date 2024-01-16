@@ -27,10 +27,14 @@ The application should take benefits of the cache system (when possible), and sh
 The goal of this first phase is to develop the back-end of the application, without authentication and authorization features. As a prototype, the application will be developed with a single user role: the administrator. The administrator will be able to perform all the actions of the application, without any restriction. In the next phases, the application will be developed with the other user roles.
 
 It will focus on handling the following entities:
-- Manager
-- Restaurant
-- Cuisine
-- City
+- Manager  
+A manager has a first name, a last name, an email address, a phone number, and a password. A manager can manage one or more restaurants.
+- Restaurant  
+A restaurant has a name, an address, and a description. A restaurant may or may not have a terrace. A restaurant can have one or more cuisines, and is located in a city. A restaurant can be managed by one manager.
+- Cuisine  
+A cuisine has a label. A cuisine can be associated with one or more restaurants.
+- City  
+A city has a name and a postal code. It also has coordinates, which will be used to get the weather predictions. A city can be associated with one or more restaurants. 
 
 #### Simplified user stories
 
