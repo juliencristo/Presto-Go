@@ -282,7 +282,7 @@ GraphQL is a strongly typed language. It means that we can't return a value that
 
 > 💡 The following explanations are taken from the [Writing query resolvers](https://www.apollographql.com/tutorials/fullstack-quickstart/04-writing-query-resolvers) section of the Apollo GraphQL documentation.
 
-![Default Resolver Logic](../../assets/default-resolver-logic.png)
+![Default Resolver Logic](../assets/default-resolver-logic.png)
 
 As we can see, if we want to resolve the `partner` field, we need to define a resolver (using a function) for the `partner` field in the `Person` type.
 
