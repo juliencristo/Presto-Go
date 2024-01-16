@@ -12,9 +12,9 @@
 - [TypeScript](https://www.typescriptlang.org/)
 
 ## Challenges
-- Day 1 (Coming soon...)
-- Day 2 (Coming soon...)
-- Day 3 (Coming soon...)
+- [Day 01](./documentation/challenges/D01.md)
+- Day 02 (Coming soon...)
+- Day 03 (Coming soon...)
 
 ---
 
