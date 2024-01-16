@@ -1,0 +1,40 @@
+@startuml
+
+entity Manager {
+   * id
+   ---
+   * email
+   * phone
+   * password
+   * firstname
+   * lastname
+}
+
+entity Restaurant {
+   * id
+   ---
+   * name
+   * description
+   * terrace
+   * address
+}
+
+entity Cuisine {
+   * id
+   ---
+   * label
+}
+
+entity City {
+   * id
+   ---
+   * name
+   * postcode
+   * coordinates
+}
+
+Restaurant ||--o{ City
+Restaurant ||--o{ Cuisine
+Manager ||--o{ Restaurant
+
+@enduml
