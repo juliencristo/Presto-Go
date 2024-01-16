@@ -17,3 +17,4 @@ services:
       - "4005:4005"
     networks:
       - presto-network
+# @TODO: Add a database and a database management tool services
