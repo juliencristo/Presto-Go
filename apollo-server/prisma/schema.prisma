@@ -1,0 +1,46 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model City {
+  id          Int                                  @id @default(autoincrement())
+  name        String
+  postcode    String                               @unique()
+  coordinates Unsupported("geometry(Point, 4326)")
+  restaurants Restaurant[]
+
+  @@index([coordinates], name: "location_idx", type: Gist)
+}
+
+model Cuisine {
+  id          Int          @id @default(autoincrement())
+  label       String       @unique()
+  restaurants Restaurant[]
+}
+
+model Manager {
+  id          Int          @id @default(autoincrement())
+  email       String       @unique()
+  phone       String       @unique()
+  password    String
+  firstname   String
+  lastname    String
+  restaurants Restaurant[]
+}
+
+model Restaurant {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique()
+  description String    @unique()
+  terrace     Boolean   @default(false)
+  managerId   Int
+  manager     Manager   @relation(fields: [managerId], references: [id])
+  cityId      Int
+  city        City      @relation(fields: [cityId], references: [id])
+  cuisines    Cuisine[]
+}

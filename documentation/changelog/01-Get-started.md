@@ -103,7 +103,7 @@ Finally, we update the `package.json` file to add the `compile`, `start` and `wa
 
 We'll use 3 services:
 - A database: Postgres with PostGIS extension
-- A database management tool: Adminer
+- A database management tool: Prisma Studio
 - A GraphQL application server: Apollo Server
 
 We'll start by creating only the GraphQL application server. The two other services will be added later in the project.
@@ -170,13 +170,13 @@ CMD ["npm", "run", "watch", "--host", "0.0.0.0"]
 We can now start the Apollo Server service.
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 The `-d` option allows to run the containers in the background. It can be omited to see the logs of the containers in real time. If you use the `-d` option, you can see the logs of the containers with the following command:
 
 ```bash
-docker-compose logs -f
+docker compose logs -f
 ```
 
 The `-f` option allows to follow the logs in real time.
@@ -186,7 +186,8 @@ The `-f` option allows to follow the logs in real time.
 We can create an alias to be able to install the dependencies of the Apollo Server project directly inside the container.
 
 ```bash
-alias @npm="docker-compose exec apollo-server npm"
+alias @npm="docker compose exec apollo-server npm"
+alias @npx="docker compose exec apollo-server npx"
 ```
 
 Using `@npm` is now equivalent to using `npm` inside the container, but can be down at the root of the project to install the dependencies of the Apollo Server application.

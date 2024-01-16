@@ -15,6 +15,7 @@ services:
       - /app/apollo-server/node_modules
     ports:
       - "4005:4005"
+      - "5555:5555" # Port used by Prisma Studio
     networks:
       - presto-network
   postgresql:
@@ -24,16 +25,11 @@ services:
     env_file:
       - ./.env
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "5432:5432"
     volumes:
-      - ./data/structure.sql:/docker-entrypoint-initdb.d/init.sql
       - postgresql-data:/var/lib/postgresql/data
-  adminer:
-    image: adminer
-    ports:
-      - "8080:8080"
-    depends_on:
-      - postgresql
+    networks:
+      - presto-network
 
 volumes:
   postgresql-data:
