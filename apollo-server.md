@@ -24,7 +24,7 @@ alias @prisma="docker compose exec apollo-server npx prisma"
 
 These commands allow to use `@npm` and `@prisma` instead of `docker compose exec apollo-server npm` and `docker compose exec apollo-server npx prisma`.
 
-### Run the migrations
+### Create or run the migrations
 
 ```bash
 @prisma migrate dev --name init
