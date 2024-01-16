@@ -11,10 +11,9 @@ model City {
   id          Int                                  @id @default(autoincrement())
   name        String
   postcode    String                               @unique()
-  coordinates Unsupported("geometry(Point, 4326)")
+  latitude    Float
+  longitude   Float
   restaurants Restaurant[]
-
-  @@index([coordinates], name: "location_idx", type: Gist)
 }
 
 model Cuisine {
@@ -35,9 +34,10 @@ model Manager {
 
 model Restaurant {
   id          Int       @id @default(autoincrement())
-  name        String    @unique()
-  description String    @unique()
+  name        String
+  description String
   terrace     Boolean   @default(false)
+  address     String
   managerId   Int
   manager     Manager   @relation(fields: [managerId], references: [id])
   cityId      Int

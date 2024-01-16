@@ -8,6 +8,9 @@
     "start": "npm run compile && node ./dist/index.js",
     "watch": "tsx watch ./src/index.ts"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -18,8 +21,10 @@
     "graphql": "^16.8.1"
   },
   "devDependencies": {
+    "@faker-js/faker": "^8.3.1",
     "@types/node": "^20.11.1",
     "prisma": "^5.8.1",
+    "ts-node": "^10.9.2",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3"
   }

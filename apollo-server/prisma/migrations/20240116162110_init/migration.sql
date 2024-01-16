@@ -3,7 +3,8 @@ CREATE TABLE "City" (
     "id" SERIAL NOT NULL,
     "name" TEXT NOT NULL,
     "postcode" TEXT NOT NULL,
-    "coordinates" geometry(Point, 4326) NOT NULL,
+    "latitude" DOUBLE PRECISION NOT NULL,
+    "longitude" DOUBLE PRECISION NOT NULL,
 
     CONSTRAINT "City_pkey" PRIMARY KEY ("id")
 );
@@ -34,6 +35,7 @@ CREATE TABLE "Restaurant" (
     "name" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "terrace" BOOLEAN NOT NULL DEFAULT false,
+    "address" TEXT NOT NULL,
     "managerId" INTEGER NOT NULL,
     "cityId" INTEGER NOT NULL,
 
@@ -50,9 +52,6 @@ CREATE TABLE "_CuisineToRestaurant" (
 CREATE UNIQUE INDEX "City_postcode_key" ON "City"("postcode");
 
 -- CreateIndex
-CREATE INDEX "location_idx" ON "City" USING GIST ("coordinates");
-
--- CreateIndex
 CREATE UNIQUE INDEX "Cuisine_label_key" ON "Cuisine"("label");
 
 -- CreateIndex
@@ -60,12 +59,6 @@ CREATE UNIQUE INDEX "Manager_email_key" ON "Manager"("email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Manager_phone_key" ON "Manager"("phone");
-
--- CreateIndex
-CREATE UNIQUE INDEX "Restaurant_name_key" ON "Restaurant"("name");
-
--- CreateIndex
-CREATE UNIQUE INDEX "Restaurant_description_key" ON "Restaurant"("description");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "_CuisineToRestaurant_AB_unique" ON "_CuisineToRestaurant"("A", "B");

@@ -15,7 +15,7 @@ cp ./apollo-server/.env.example ./apollo-server/.env
 docker compose up -d
 ```
 
-### Aliases
+#### Aliases
 
 ```bash
 alias @npm="docker compose exec apollo-server npm"
@@ -23,3 +23,21 @@ alias @prisma="docker compose exec apollo-server npx prisma"
 ```
 
 These commands allow to use `@npm` and `@prisma` instead of `docker compose exec apollo-server npm` and `docker compose exec apollo-server npx prisma`.
+
+### Run the migrations
+
+```bash
+@prisma migrate dev --name init
+```
+
+If the migration files already exists, you can run the migration with the following command:
+
+```bash
+@prisma migrate dev
+```
+
+### Run the seeds
+
+```bash
+@prisma db seed
+```

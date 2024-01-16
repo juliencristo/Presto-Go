@@ -162,10 +162,9 @@ model City {
   id          Int                                  @id @default(autoincrement())
   name        String
   postcode    String                               @unique()
-  coordinates Unsupported("geometry(Point, 4326)")
+  latitude    Float
+  longitude   Float
   restaurants Restaurant[]
-
-  @@index([coordinates], name: "location_idx", type: Gist)
 }
 
 model Cuisine {
@@ -186,9 +185,10 @@ model Manager {
 
 model Restaurant {
   id          Int       @id @default(autoincrement())
-  name        String    @unique()
-  description String    @unique()
+  name        String
+  description String
   terrace     Boolean   @default(false)
+  address     String
   managerId   Int
   manager     Manager   @relation(fields: [managerId], references: [id])
   cityId      Int
@@ -199,7 +199,8 @@ model Restaurant {
 
 </details>
 
-In order to be able to use the geographic data type `geometry(Point, 4326)`, had to define it as a `Unsupported` type and index it with the `Gist` index type.
+In order to be able to use the geographic data type `geometry(Point, 4326)`, we could define it as a `Unsupported` type and index it with the `Gist` index type. 
+Alas, this solution can cause issues. We'll use the `Float` type instead with the latitude and longitude.
 
 We don't use an explicit many-to-many relationship between `Restaurant` and `Cuisine` but an implicit one.
 
@@ -224,4 +225,129 @@ Prisma Studio can be opened with the following command:
 
 ```bash
 @prisma studio
+```
+
+## 4. Seeding
+
+We'll use Prisma Migrate to seed the database and Faker to generate fake data.
+
+First, we'll install the Prisma Client and the Faker library:
+
+```bash
+@npm install @prisma/client
+@npm install @faker-js/faker --save-dev
+```
+
+These commands consider that the alias for `npm` was defined before:
+
+```bash
+alias @npm="docker compose exec apollo-server npm"
+```
+
+Then, we'll create a `seed.ts` file in the `prisma` folder.
+
+<details>
+<summary><code>prisma/seed.ts</code></summary>
+
+```ts
+import { PrismaClient } from "@prisma/client";
+import { faker } from '@faker-js/faker';
+
+const prisma = new PrismaClient();
+
+async function main() {
+  // Empty the database
+  await prisma.restaurant.deleteMany();
+  await prisma.manager.deleteMany();
+  await prisma.city.deleteMany();
+  await prisma.cuisine.deleteMany();
+
+
+  // Generate 40 managers
+  await prisma.manager.createMany({
+    data: Array.from({length: 40}).map(() => ({
+      firstname: faker.person.firstName(),
+      lastname: faker.person.lastName(),
+      email: faker.internet.email(),
+      phone: faker.phone.number(),
+      password: faker.internet.password()
+    }))
+  });
+
+  // Generate 50 cities
+  await prisma.city.createMany({
+    data: Array.from({length: 50}).map(() => ({
+      name: faker.location.city(),
+      postcode: faker.location.zipCode(),
+      latitude: faker.location.latitude(),
+      longitude: faker.location.longitude()
+    })),
+    skipDuplicates: true
+  });
+
+  // Generate 30 cuisines
+  await prisma.cuisine.createMany({
+    data: Array.from({length: 30}).map(() => ({
+      label: faker.location.country()
+    })),
+    skipDuplicates: true
+  });
+
+  // Get the managers and cities
+  const managers = await prisma.manager.findMany();
+  const cities = await prisma.city.findMany();
+
+
+  await prisma.restaurant.createMany({
+    data: Array.from({length: 50}).map((_, index: number) => ({
+      name: `${faker.company.catchPhraseAdjective()} ${faker.person.firstName()}`,
+      description: faker.company.catchPhraseDescriptor(),
+      address: faker.location.streetAddress(),
+      terrace: faker.datatype.boolean(),
+      managerId: faker.helpers.shuffle(managers)[0].id, // Pick a random manager
+      cityId: faker.helpers.shuffle(cities)[0].id // Pick a random city
+    }))
+  });
+
+  // Get the restaurants and cuisines
+  const restaurants = await prisma.restaurant.findMany();
+  const cuisines = await prisma.cuisine.findMany();
+
+  // For each restaurant, connect 3 random cuisines
+  for (const restaurant of restaurants) {
+    await prisma.restaurant.update({
+      where: { id: restaurant.id },
+      data: {
+        cuisines: {
+          connect: faker.helpers.shuffle(cuisines).slice(0, 3).map((cuisine) => ({ id: cuisine.id })) // Pick 3 random cuisines
+        }
+      }});
+  }
+}
+
+// Run the main function then disconnect Prisma Client
+main()
+  .then(async () => {
+    await prisma.$disconnect();
+  })
+  .catch(async (error) => {
+    console.error(error);
+    await prisma.$disconnect();
+    process.exit(1);
+  });
+```
+
+</details>
+
+For each entity, we generate a certain number of fake data. 
+Then, we connect the entities together.
+
+Finally, we add a script in the `package.json` file to run the seed script:
+
+```json
+{
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
 ```
