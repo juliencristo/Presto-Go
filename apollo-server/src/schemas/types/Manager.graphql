@@ -4,5 +4,5 @@ type Manager {
     phone: String!
     firstname: String!
     lastname: String!
-    restaurants: [Restaurant!]!
+    restaurants: [Restaurant!]
 }

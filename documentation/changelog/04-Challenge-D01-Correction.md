@@ -3,12 +3,14 @@
 ## 1. Entity Relationship Diagram
 
 The relationships between the entities are the following:
-- A `Manager` manages one or more `Restaurant`s.
+- A `Manager` manages zero or more `Restaurant`s.
 - A `Restaurant` is managed by one `Manager`.
 - A `Restaurant` is located in one `City`.
 - A `City` has zero or more `Restaurant`s.
 - A `Restaurant` has zero or more `Cuisine`s associated with it.
 - A `Cuisine` is associated with zero or more `Restaurant`s.
+
+> 💡 We suppose that a manager can register to the application without having registered a restaurant yet.
 
 The updated entity relationship diagram is the following:
 
@@ -54,7 +56,7 @@ entity City {
 
 Restaurant }o--|| City
 Restaurant }o--o{ Cuisine
-Manager ||--|{ Restaurant
+Manager ||--o{ Restaurant
 
 @enduml
 ```
@@ -397,7 +399,7 @@ type Manager {
     phone: String!
     firstname: String!
     lastname: String!
-    restaurants: [Restaurant!]!
+    restaurants: [Restaurant!]
 }
 ```
 

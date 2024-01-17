@@ -22,7 +22,6 @@ CREATE TABLE "Manager" (
     "id" SERIAL NOT NULL,
     "email" TEXT NOT NULL,
     "phone" TEXT NOT NULL,
-    "password" TEXT NOT NULL,
     "firstname" TEXT NOT NULL,
     "lastname" TEXT NOT NULL,
 

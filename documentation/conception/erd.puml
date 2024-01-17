@@ -34,6 +34,6 @@ entity City {
 
 Restaurant }o--|| City
 Restaurant }o--o{ Cuisine
-Manager ||--|{ Restaurant
+Manager ||--o{ Restaurant
 
 @enduml
