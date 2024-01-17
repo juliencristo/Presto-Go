@@ -1,5 +1,8 @@
+import { GraphQLError } from "graphql/error";
+
 import { Person } from "../dataset/types";
 import people from "../dataset/people";
+
 
 export default {
   hello: (): string => "Hello world!",
@@ -9,10 +12,9 @@ export default {
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
   /*
-  @TODO: Implement the following resolvers:
-  restaurants: () => throw new Error("Not implemented"),
-  managers: () => throw new Error("Not implemented"),
-  cities: () => throw new Error("Not implemented"),
-  cuisines: () => throw new Error("Not implemented")
+  restaurants: () => { throw new GraphQLError("Not implemented"); },
+  managers: () => { throw new GraphQLError("Not implemented"); },
+  cities: () => { throw new GraphQLError("Not implemented"); },
+  cuisines: () => { throw new GraphQLError("Not implemented"); }
   */
 };
