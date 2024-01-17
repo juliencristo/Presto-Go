@@ -1,1 +1,12 @@
-# @TODO: Define the City type
+type Coordinates {
+    latitude: Float
+    longitude: Float
+}
+
+type City {
+    id: Int!
+    name: String!
+    postcode: String!
+    coordinates: Coordinates
+    restaurants: [Restaurant!]!
+}

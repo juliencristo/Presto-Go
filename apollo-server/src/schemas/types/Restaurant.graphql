@@ -1,1 +1,10 @@
-# @TODO: Define the Restaurant type
+type Restaurant {
+    id: Int!
+    name: String!
+    description: String!
+    terrace: Boolean!
+    address: String!
+    city: City!
+    manager: Manager!
+    cuisines: [Cuisine!]!
+}

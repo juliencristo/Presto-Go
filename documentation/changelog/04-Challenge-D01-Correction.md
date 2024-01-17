@@ -202,10 +202,11 @@ model Restaurant {
 In order to be able to use the geographic data type `geometry(Point, 4326)`, we could define it as a `Unsupported` type and index it with the `Gist` index type. 
 Alas, this solution can cause issues. We'll use the `Float` type instead with the latitude and longitude.
 
+> 💡 Despite using the `Float` type, we keep using the `postgis/postgis` image to be able to use the `geometry(Point, 4326)` type in future evolutions.
+
 We don't use an explicit many-to-many relationship between `Restaurant` and `Cuisine` but an implicit one.
 
 > [Many-to-many relations](https://www.prisma.io/docs/orm/prisma-schema/data-model/relations/many-to-many-relations)
-
 
 If the containers are up and running (after `docker compose up -d`), we can create the database schema and the migrations with the following command:
 
@@ -351,3 +352,150 @@ Finally, we add a script in the `package.json` file to run the seed script:
   }
 }
 ```
+
+## 5. GraphQL schema
+
+There are already some `.graphql` files which have been created in the `src/schemas.types` folder. Each file contains the type definition of an entity.
+
+<details>
+<summary><code>src/schemas/types/City.graphql</code></summary>
+
+```graphql
+type Coordinates {
+    latitude: Float
+    longitude: Float
+}
+
+type City {
+    id: Int!
+    name: String!
+    postcode: String!
+    coordinates: Coordinates
+    restaurants: [Restaurant!]!
+}
+```
+
+</details>
+<details>
+<summary><code>src/schemas/types/Cuisine.graphql</code></summary>
+
+```graphql
+type Cuisine {
+    id: Int!
+    label: String!
+    restaurants: [Restaurant!]!
+}
+```
+
+</details>
+<details>
+<summary><code>src/schemas/types/Manager.graphql</code></summary>
+
+```graphql
+type Manager {
+    id: Int!
+    email: String!
+    phone: String!
+    password: String!
+    firstname: String!
+    lastname: String!
+    restaurants: [Restaurant!]!
+}
+```
+
+</details>
+<details>
+<summary><code>src/schemas/types/Restaurant.graphql</code></summary>
+
+```graphql
+type Restaurant {
+    id: Int!
+    name: String!
+    description: String!
+    terrace: Boolean!
+    address: String!
+    city: City!
+    manager: Manager!
+    cuisines: [Cuisine!]!
+}
+```
+
+</details>
+
+We use a `Coordinates` type to define the coordinates of a city. It is not necessary, but it allows us to treat the coordinates as a different entity (similar to how it was defined in the entity relationship diagram). Therefore, it will require a bit more code for the resolvers.
+
+Actually, out `src/schemas/index.ts` file exports all the types definitions of the application from a string, despite the fact that we have separated the types definitions in different files. We'll write the code in order to read the different files.
+
+```ts
+const configuration = {
+    types: {
+        repository: "./types",
+        files: ["City", "Cuisine", "Manager", "Restaurant", "Person"]
+    },
+    queries: {
+        repository: "./",
+        files: ["Query"]
+    }
+};
+// (...)
+```
+
+First, we created a `configuration` object to indicate the folder where the types definitions are stored and the files to read.
+
+> 💡 It is not necessary to do an object as such, but it allows us to easily change the folder and the files to read and also to loop over the different files.
+
+Then, we'll create a function to read the files:
+
+
+```ts
+import { readFileSync } from 'fs';
+import path from "path";
+
+// (...)
+
+// Function to read files synchronously:
+function read(type: string) {
+    const { repository, files } = configuration[type];
+    return files.map((file: any) => readFileSync(path.join(__dirname, repository, `${file}.gql`))).join("\n");
+}
+```
+
+Now, we just have to use the `read` with the desired key to read the file, then export a string concatenating all the files:
+
+<details>
+<summary><code>src/schemas/index.ts</code></summary>
+
+```ts
+import { readFileSync } from 'fs';
+import path from "path";
+
+const configuration = {
+    types: {
+        repository: "./types",
+        files: ["City", "Cuisine", "Manager", "Restaurant", "Person"]
+    },
+    queries: {
+        repository: "./",
+        files: ["Query"]
+    }
+};
+
+// Function to read files synchronously:
+function read(type: string) {
+    const { repository, files } = configuration[type];
+    return files.map((file: any) => readFileSync(path.join(__dirname, repository, `${file}.gql`))).join("\n");
+}
+
+// Schemas/types being used in the GraphQL API:
+const types = read("types");
+const queries = read("queries");
+
+// Construct the combined GraphQL schema from individual parts.
+export default `#graphql
+${types}
+${queries}
+`;
+```
+
+</details>
+
