@@ -25,7 +25,25 @@ input RestaurantWhereInput {
     address: String
     cityId: Int
     managerId: Int
+}
+
+input NewRestaurant {
+    name: String!
+    description: String!
+    terrace: Boolean!
+    address: String!
+    managerId: Int!
+    cityId: Int!
     cuisinesIds: [Int!]
 }
 
-
+input UpdatedRestaurant {
+    id: Int!
+    name: String
+    description: String
+    terrace: Boolean
+    address: String
+    managerId: Int
+    cityId: Int
+    cuisinesIds: [Int!]
+}

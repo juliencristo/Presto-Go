@@ -13,6 +13,10 @@ const configuration = {
   queries: {
     repository: "./",
     files: ["Query"]
+  },
+  mutations: {
+    repository: "./",
+    files: ["Mutation"]
   }
 };
 
@@ -25,9 +29,11 @@ function read(type: string) {
 // Schemas/types being used in the GraphQL API:
 const types = read("types");
 const queries = read("queries");
+const mutations = read("mutations");
 
 // Construct the combined GraphQL schema from individual parts.
 export default `#graphql
 ${types}
 ${queries}
+${mutations}
 `;

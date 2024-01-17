@@ -19,3 +19,18 @@ input CityWhereInput {
     longitude: Float
     restaurantsIds: [Int!]
 }
+
+input NewCity {
+    name: String!
+    postcode: String!
+    latitude: Float!
+    longitude: Float!
+}
+
+input UpdatedCity {
+    id: Int!
+    name: String
+    postcode: String
+    latitude: Float
+    longitude: Float
+}

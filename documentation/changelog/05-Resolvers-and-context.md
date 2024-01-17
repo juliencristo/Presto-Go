@@ -10,6 +10,8 @@ We could add the TypeScript types corresponding to the GraphQL schema. This woul
 
 ## 1. Resolvers [#1]
 
+> [Resolvers](https://www.apollographql.com/docs/apollo-server/data/resolvers)
+
 We've already seen how to write resolvers. We'll now do it again, in a more structured way, among different files.
 
 ### 1.1. Resolving the `Query` type
@@ -543,7 +545,6 @@ input RestaurantWhereInput {
     address: String
     cityId: Int
     managerId: Int
-    cuisinesIds: [Int!]
 }
 ```
 
@@ -561,7 +562,6 @@ input CityWhereInput {
     postcode: String
     latitude: Float
     longitude: Float
-    restaurantsIds: [Int!]
 }
 ```
 
@@ -651,7 +651,6 @@ input RestaurantWhereInput {
     address: String
     cityId: Int
     managerId: Int
-    cuisinesIds: [Int!]
 }
 ```
 
