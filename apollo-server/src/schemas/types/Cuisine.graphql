@@ -1,5 +1,5 @@
 type Cuisine {
     id: Int!
     label: String!
-    restaurants: [Restaurant!]!
+    restaurants: [Restaurant!]
 }

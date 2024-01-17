@@ -4,9 +4,11 @@
 
 The relationships between the entities are the following:
 - A `Manager` manages one or more `Restaurant`s.
-- A `Restaurant` has one or more `Cuisine`s.
+- A `Restaurant` is managed by one `Manager`.
 - A `Restaurant` is located in one `City`.
-- A `City` has one or more `Restaurant`s.
+- A `City` has zero or more `Restaurant`s.
+- A `Restaurant` has zero or more `Cuisine`s associated with it.
+- A `Cuisine` is associated with zero or more `Restaurant`s.
 
 The updated entity relationship diagram is the following:
 
@@ -50,9 +52,9 @@ entity City {
    * coordinates
 }
 
-Restaurant ||--o{ City
-Restaurant ||--o{ Cuisine
-Manager ||--o{ Restaurant
+Restaurant }o--|| City
+Restaurant }o--o{ Cuisine
+Manager ||--|{ Restaurant
 
 @enduml
 ```
@@ -359,16 +361,16 @@ There are already some `.graphql` files which have been created in the `src/sche
 
 ```graphql
 type Coordinates {
-    latitude: Float
-    longitude: Float
+    latitude: Float!
+    longitude: Float!
 }
 
 type City {
     id: Int!
     name: String!
     postcode: String!
-    coordinates: Coordinates
-    restaurants: [Restaurant!]!
+    coordinates: Coordinates!
+    restaurants: [Restaurant!]
 }
 ```
 
@@ -380,7 +382,7 @@ type City {
 type Cuisine {
     id: Int!
     label: String!
-    restaurants: [Restaurant!]!
+    restaurants: [Restaurant!]
 }
 ```
 
@@ -412,7 +414,7 @@ type Restaurant {
     address: String!
     city: City!
     manager: Manager!
-    cuisines: [Cuisine!]!
+    cuisines: [Cuisine!]
 }
 ```
 

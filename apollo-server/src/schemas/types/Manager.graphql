@@ -2,7 +2,6 @@ type Manager {
     id: Int!
     email: String!
     phone: String!
-    password: String!
     firstname: String!
     lastname: String!
     restaurants: [Restaurant!]!

@@ -32,8 +32,8 @@ entity City {
    * coordinates
 }
 
-Restaurant ||--o{ City
-Restaurant ||--o{ Cuisine
-Manager ||--o{ Restaurant
+Restaurant }o--|| City
+Restaurant }o--o{ Cuisine
+Manager ||--|{ Restaurant
 
 @enduml

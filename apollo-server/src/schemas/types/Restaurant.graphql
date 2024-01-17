@@ -6,5 +6,5 @@ type Restaurant {
     address: String!
     city: City!
     manager: Manager!
-    cuisines: [Cuisine!]!
+    cuisines: [Cuisine!]
 }
