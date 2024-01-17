@@ -499,3 +499,8 @@ ${queries}
 
 </details>
 
+We still use a string with the `#graphql` tag to define the schema.
+
+---
+
+We have defined our types and queries, but we still need to set up the resolvers. We'll see that in the next section.
