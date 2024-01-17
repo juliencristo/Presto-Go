@@ -8,3 +8,24 @@ type Restaurant {
     manager: Manager!
     cuisines: [Cuisine!]
 }
+
+input RestaurantNameFilter {
+    contains: String
+    startsWith: String
+    endsWith: String
+    equals: String
+}
+
+
+input RestaurantWhereInput {
+    id: Int
+    name: RestaurantNameFilter
+    description: String
+    terrace: Boolean
+    address: String
+    cityId: Int
+    managerId: Int
+    cuisinesIds: [Int!]
+}
+
+

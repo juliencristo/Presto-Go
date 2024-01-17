@@ -47,7 +47,7 @@ async function main() {
   await prisma.restaurant.createMany({
     data: Array.from({length: 50}).map((_, index: number) => ({
       name: `${faker.company.catchPhraseAdjective()} ${faker.person.firstName()}`,
-      description: faker.company.catchPhraseDescriptor(),
+      description: faker.commerce.productDescription(),
       address: faker.location.streetAddress(),
       terrace: faker.datatype.boolean(),
       managerId: faker.helpers.shuffle(managers)[0].id, // Pick a random manager

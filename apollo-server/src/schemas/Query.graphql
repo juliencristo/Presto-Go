@@ -2,8 +2,10 @@ type Query {
     hello: String!
     people: [Person],
     person(id: Int!): Person
-    restaurants: [Restaurant!]!
+    restaurants(where: RestaurantWhereInput): [Restaurant!]!
+    restaurant(id: Int!): Restaurant
     managers: [Manager!]!
-    cities: [City!]!
+    cities(where: CityWhereInput): [City!]!
+    city(id: Int!): City
     cuisines: [Cuisine!]!,
 }

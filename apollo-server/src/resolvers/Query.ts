@@ -10,8 +10,14 @@ export default {
     people.find((person) => person.id === id),
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
-  restaurants: (_:any, __: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany(),
+  restaurants: (_:any, { where }: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany({ where }),
+  restaurant: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.restaurant.findUnique({
+    where: {id}
+  }),
   managers: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.manager.findMany(),
-  cities: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany(),
+  cities: (_:any,  { where }: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany({ where }),
+  city: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.city.findUnique({
+    where: {id}
+  }),
   cuisines: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.cuisine.findMany(),
 };

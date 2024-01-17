@@ -10,3 +10,12 @@ type City {
     coordinates: Coordinates!
     restaurants: [Restaurant!]
 }
+
+input CityWhereInput {
+    id: Int
+    name: String
+    postcode: String
+    latitude: Float
+    longitude: Float
+    restaurantsIds: [Int!]
+}

@@ -440,4 +440,237 @@ We'll not go through the process of writing the resolvers for the `Manager` and 
 
 ## 4 Querying and resolving with arguments
 
-> 🚧 Work in progress...
+### 4.1 Querying with the unique identifier
+
+We've already seen how to query data with arguments with the person query.
+
+We'll do the same to query a restaurant or a city by its `id`.
+
+First, let's add the queries to the `Query` type in the `src/schemas/Query.ts` file.
+
+<details>
+<summary><code>src/schemas/Query.ts</code></summary>
+
+```graphql
+type Query {
+    hello: String!
+    people: [Person],
+    person(id: Int!): Person
+    restaurants: [Restaurant!]!
+    restaurant(id: Int!): Restaurant
+    managers: [Manager!]!
+    cities: [City!]!
+    city(id: Int!): City
+    cuisines: [Cuisine!]!,
+}
+```
+
+</details>
+
+Then, we'll add the resolvers to the `src/resolvers/Query.ts` file.
+
+<details>
+<summary><code>src/resolvers/Query.ts</code></summary>
+
+```typescript
+import { PrismaPromise } from "@prisma/client";
+
+import { Person } from "../dataset/types";
+import people from "../dataset/people";
+
+export default {
+  hello: (): string => "Hello world!",
+  people: (): Person[] => people,
+  person: (_: any, {id}: { id: number }): Person | undefined =>
+    people.find((person) => person.id === id),
+  // The queries could also be named getRestaurants, getRestaurant, etc...
+  // It must match the name of the queries in the schema.
+  restaurants: (_:any, __: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany(),
+  restaurant: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.restaurant.findUnique({
+    where: {id}
+  }),
+  managers: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.manager.findMany(),
+  cities: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany(),
+  city: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.city.findUnique({
+    where: {id}
+  }),
+  cuisines: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.cuisine.findMany(),
+};
+```
+
+</details>
+
+We use destructuring to get the `id` from the `args` object passed to the resolver.
+
+### 4.2 Filtering the results
+
+When we get the restaurants or cities, we actually get all of them. It would be nice to be able to filter them.
+
+We'll add a `where` argument to the `restaurants` and `cities` queries.
+
+<details>
+<summary><code>src/schemas/Query.ts</code></summary>
+
+```graphql
+type Query {
+    hello: String!
+    people: [Person],
+    person(id: Int!): Person
+    restaurants(where: RestaurantWhereInput): [Restaurant!]!
+    restaurant(id: Int!): Restaurant
+    managers: [Manager!]!
+    cities(where: CityWhereInput): [City!]!
+    city(id: Int!): City
+    cuisines: [Cuisine!]!,
+}
+```
+
+</details>
+
+Here, we use two new types: `RestaurantWhereInput` and `CityWhereInput`. We'll add them to the respective type definition files for `Restaurant` and `City`.
+
+<details>
+<summary><code>src/schemas/types/Restaurant.graphql</code></summary>
+
+```graphql
+# (...)
+
+input RestaurantWhereInput {
+    id: Int
+    name: String
+    description: String
+    terrace: Boolean
+    address: String
+    cityId: Int
+    managerId: Int
+    cuisinesIds: [Int!]
+}
+```
+
+</details>
+
+<details>
+<summary><code>src/schemas/types/City.graphql</code></summary>
+
+```graphql
+# (...)
+
+input CityWhereInput {
+    id: Int
+    name: String
+    postcode: String
+    latitude: Float
+    longitude: Float
+    restaurantsIds: [Int!]
+}
+```
+
+</details>
+
+We can now use the `where` argument in the resolvers.
+
+<details>
+<summary><code>src/resolvers/Query.ts</code></summary>
+
+```typescript
+import { PrismaPromise } from "@prisma/client";
+
+import { Person } from "../dataset/types";
+import people from "../dataset/people";
+
+export default {
+  hello: (): string => "Hello world!",
+  people: (): Person[] => people,
+  person: (_: any, {id}: { id: number }): Person | undefined =>
+    people.find((person) => person.id === id),
+  // The queries could also be named getRestaurants, getRestaurant, etc...
+  // It must match the name of the queries in the schema.
+  restaurants: (_:any, { where }: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany({ where }),
+  restaurant: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.restaurant.findUnique({
+    where: {id}
+  }),
+  managers: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.manager.findMany(),
+  cities: (_:any,  { where }: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany({ where }),
+  city: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.city.findUnique({
+    where: {id}
+  }),
+  cuisines: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.cuisine.findMany(),
+};
+```
+
+</details>
+
+This allows us to filter the results. For example, if we want to retrieve all the restaurants with a terrace, in the city with the id `1`, we can do the following:
+
+```graphql
+query Restaurants($where: RestaurantWhereInput) {
+    restaurants(where: $where) {
+        id
+        name
+        description
+    }
+}
+```
+
+```json
+{
+  "where": {
+    "terrace": true,
+    "cityId": 1
+  }
+}
+```
+
+That's a simple use, but we could tweak our inputs and add some logic, to use the name of a city instead (or part of it), according to how we want to filter the results. The idea here is that we use the `where` clause from Prisma to filter the results. Therefore, the syntax must match the one from Prisma.
+
+> [Filtering and Sorting](https://www.prisma.io/docs/orm/prisma-client/queries/filtering-and-sorting)
+
+The `where` here expect the data to be formatted as the input type defined in the schema. If we would like to do more complex filtering, we would have to modify the input type and the logic in the resolver accordingly. 
+
+For example, if we would like to get all the restaurant with a name ending with the letter `a`, we could do the following:
+
+<details>
+<summary><code>src/schemas/types/Restaurant.graphql</code></summary>
+
+```graphql
+# (...)
+
+input RestaurantNameFilter {
+    contains: String
+    startsWith: String
+    endsWith: String
+    equals: String
+}
+
+
+input RestaurantWhereInput {
+    id: Int
+    name: RestaurantNameFilter
+    description: String
+    terrace: Boolean
+    address: String
+    cityId: Int
+    managerId: Int
+    cuisinesIds: [Int!]
+}
+```
+
+</details>
+
+Then, we could change the arguments of the `restaurants` query to:
+
+```json
+{
+  "where": {
+    "name": {
+      "endsWith": "a"
+    }
+  }
+}
+```
+
+Even though, this is working, we should be careful with this kind of filtering and prefer to handle some of the logic in the resolver.
+
+---
+
+The `input` types are not mandatory, but they are a good practice to have a better control over the data we send to the server. We will use them, in the next section, for the mutations.
