@@ -5,7 +5,6 @@ entity Manager {
    ---
    * email
    * phone
-   * password
    * firstname
    * lastname
 }

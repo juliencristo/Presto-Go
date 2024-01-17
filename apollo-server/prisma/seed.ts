@@ -18,7 +18,6 @@ async function main() {
       lastname: faker.person.lastName(),
       email: faker.internet.email(),
       phone: faker.phone.number(),
-      password: faker.internet.password()
     }))
   });
 

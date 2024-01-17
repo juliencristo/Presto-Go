@@ -23,7 +23,6 @@ entity Manager {
    ---
    * email
    * phone
-   * password
    * firstname
    * lastname
 }
@@ -177,7 +176,6 @@ model Manager {
   id          Int          @id @default(autoincrement())
   email       String       @unique()
   phone       String       @unique()
-  password    String
   firstname   String
   lastname    String
   restaurants Restaurant[]
@@ -271,7 +269,6 @@ async function main() {
       lastname: faker.person.lastName(),
       email: faker.internet.email(),
       phone: faker.phone.number(),
-      password: faker.internet.password()
     }))
   });
 
@@ -396,7 +393,6 @@ type Manager {
     id: Int!
     email: String!
     phone: String!
-    password: String!
     firstname: String!
     lastname: String!
     restaurants: [Restaurant!]!
