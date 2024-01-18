@@ -6,7 +6,7 @@ With the mutations, we can create, update and delete data.
 
 ## 1. Create
 
-### 1.1. Types definitions
+### 1.1. Schemas
 
 In our schema, we will add a `Mutation.graphql`file to define the mutations.
 
@@ -249,7 +249,7 @@ If we intend to create the same city again, we'll get an error, because we can't
 
 We'll do, more or less, the same for the update mutations.
 
-### 2.1. Types definitions
+### 2.1. Schemas
 
 We will add the `updateRestaurant` and the `updateCity` mutations to the `src/schemas/Mutation.gql` file.
 
@@ -348,6 +348,8 @@ export default {
 };
 ```
 
+</details>
+
 > ⚠️ It is important to not forget to import this file to the `src/resolvers/mutations/index.ts` file.
 
 We can now update restaurants and cities using the playground.
@@ -391,3 +393,74 @@ We will get the following response:
 ```
 
 > 💡 You would probably have different identifiers in your database for each entity. If you want your mutation to work, you will have to look at your data (or query them) to use valid identifiers.
+
+## 3 Delete
+
+We will now attack the delete mutations.
+
+### 3.1. Schemas
+
+We will add the `deleteRestaurant` and the `deleteCity` mutations to the `src/schemas/Mutation.gql` file. For that, we'll just use the identifier of the entity we want to delete (`id`).
+
+<details>
+<summary><code>src/schemas/Mutation.gql</code></summary>
+
+```graphql
+type Mutation {
+    createRestaurant(data: NewRestaurant!): Restaurant
+    updateRestaurant(data: UpdatedRestaurant!): Restaurant
+    deleteRestaurant(id: Int!): Restaurant
+    createCity(data: NewCity!): City
+    updateCity(data: UpdatedCity!): City
+    deleteCity(id: Int!): City
+}
+```
+
+</details>
+
+Here, we only return the respective restaurant or city which has been deleted. 
+
+### 3.2. Resolvers
+
+We will add the resolvers for the `deleteRestaurant` and the `deleteCity` mutations in the `src/resolvers/mutations/Restaurant.ts` and `src/resolvers/mutations/City.ts` files.
+
+<details>
+<summary><code>src/resolvers/mutations/Restaurant.ts</code></summary>
+
+```typescript
+export default {
+  // (...)
+  deleteRestaurant: (_: any, {id}: any, {prisma}) => prisma.restaurant.delete({where: {id}})
+};
+```
+
+</details>
+
+<details>
+<summary><code>src/resolvers/mutations/City.ts</code></summary>
+
+```typescript
+export default {
+  // (...)
+  deleteCity: (_: any, {id}: any, {prisma}) => prisma.city.delete({where: {id}})
+};
+```
+
+</details>
+
+> ⚠️ It is important to not forget to import this file to the `src/resolvers/mutations/index.ts` file.
+
+
+We can now run the delete mutations using the playground.
+
+The following request will delete the restaurant of the id `5` and get back the specified fields from the deleted restaurant.
+
+```graphql
+mutation DeleteRestaurant {
+  deleteRestaurant(id: 5) {
+    id
+    name
+    description
+  }
+}
+```

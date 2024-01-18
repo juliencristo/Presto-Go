@@ -24,5 +24,6 @@ export default {
       where: {id: restaurant.id},
       data: restaurant
     });
-  }
+  },
+  deleteRestaurant: (_: any, {id}: {id: number}, {prisma}) => prisma.restaurant.delete({where: {id}})
 };

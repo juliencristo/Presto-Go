@@ -1,6 +1,8 @@
 type Mutation {
     createRestaurant(data: NewRestaurant!): Restaurant
     updateRestaurant(data: UpdatedRestaurant!): Restaurant
+    deleteRestaurant(id: Int!): Restaurant
     createCity(data: NewCity!): City
     updateCity(data: UpdatedCity!): City
+    deleteCity(id: Int!): City
 }
