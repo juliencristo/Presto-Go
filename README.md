@@ -13,7 +13,7 @@
 
 ## Challenges
 - [Day 01](./documentation/challenges/D01.md)
-- Day 02 (Coming soon...)
+- [Day 02](./documentation/challenges/D02.md)
 - Day 03 (Coming soon...)
 
 ---
