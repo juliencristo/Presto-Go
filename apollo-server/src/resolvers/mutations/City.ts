@@ -6,7 +6,11 @@ export default {
   deleteCity: (_: any, {id, postcode}: { id: number, postcode: string }, {prisma}) => {
     // Check if the user provided an id or a postcode
     if (!id && !postcode) {
-      throw new GraphQLError("You must provide either an id or a postcode in order to delete a city.");
+      throw new GraphQLError("You must provide either an id or a postcode in order to delete a city.", {
+        extensions: {
+          code: "BAD_USER_INPUT"
+        }
+      });
     }
     // Set the where condition based on the provided id or postcode
     const where = id ? {id} : {postcode};
