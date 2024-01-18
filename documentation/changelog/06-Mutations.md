@@ -453,7 +453,9 @@ export default {
 
 We can now run the delete mutations using the playground.
 
-The following request will delete the restaurant of the id `5` and get back the specified fields from the deleted restaurant.
+> 💡 If you want to delete a city, you will have to delete the restaurants of this city first, because of the foreign key constraint.
+
+The following request will delete the restaurant of the id `5` and get back the specified fields from the deleted restaurant. The existing relations will be deleted as well.
 
 ```graphql
 mutation DeleteRestaurant {
