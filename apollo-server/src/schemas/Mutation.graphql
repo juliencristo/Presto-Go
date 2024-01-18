@@ -4,5 +4,5 @@ type Mutation {
     deleteRestaurant(id: Int!): Restaurant
     createCity(data: NewCity!): City
     updateCity(data: UpdatedCity!): City
-    deleteCity(id: Int!): City
+    deleteCity(id: Int, postcode: String): City
 }
