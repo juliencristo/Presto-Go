@@ -1,5 +1,7 @@
+import { PrismaPromise } from "@prisma/client";
+
 export default {
-  createRestaurant: (_: any, {data}: any, {prisma}) => {
+  createRestaurant: (_: any, {data}: any, {prisma}): PrismaPromise<any> => {
     // Extract the cuisinesIds from the data object, and set the rest of the data to the restaurant object
     const {cuisinesIds, ...restaurant} = data;
     if (cuisinesIds && cuisinesIds.length) {
@@ -11,7 +13,7 @@ export default {
       data: restaurant
     });
   },
-  updateRestaurant: (_: any, {data}: any, {prisma}) => {
+  updateRestaurant: (_: any, {data}: any, {prisma}): PrismaPromise<any> => {
     // Extract the cuisinesIds from the data object, and set the rest of the data to the restaurant object
     const {cuisinesIds, ...restaurant} = data;
     if (cuisinesIds && cuisinesIds.length) {
@@ -25,5 +27,7 @@ export default {
       data: restaurant
     });
   },
-  deleteRestaurant: (_: any, {id}: {id: number}, {prisma}) => prisma.restaurant.delete({where: {id}})
+  deleteRestaurant: (_: any, {id}: {
+    id: number
+  }, {prisma}): PrismaPromise<any> => prisma.restaurant.delete({where: {id}})
 };
