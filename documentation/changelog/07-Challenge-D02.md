@@ -9,12 +9,11 @@ The `deleteCity` mutation has been updated to accept a `postcode` or an `id` as 
 
 ```typescript
 import { GraphQLError } from "graphql/error";
-import { PrismaPromise } from "@prisma/client";
 
 export default {
-  createCity: (_: any, {data}: any, {prisma}): PrismaPromise<any> => prisma.city.create({data}),
-  updateCity: (_: any, {data}: any, {prisma}): PrismaPromise<any> => prisma.city.update({where: {id: data.id}, data}),
-  deleteCity: (_: any, {id, postcode}: { id: number, postcode: string }, {prisma}): PrismaPromise<any> => {
+  createCity: (_: any, {data}: any, {prisma}) => prisma.city.create({data}),
+  updateCity: (_: any, {data}: any, {prisma}) => prisma.city.update({where: {id: data.id}, data}),
+  deleteCity: (_: any, {id, postcode}: { id: number, postcode: string }, {prisma}) => {
     // Check if the user provided an id or a postcode
     if (!id && !postcode) {
       throw new GraphQLError("You must provide either an id or a postcode in order to delete a city.", {
