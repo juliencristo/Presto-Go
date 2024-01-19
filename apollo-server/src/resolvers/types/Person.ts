@@ -6,4 +6,4 @@ export default {
     people.find((person) => person.id === parent.partner),
   age: ({birthdate}: { birthdate: Date }): number =>
     Math.floor((new Date().getTime() - new Date(birthdate).getTime()) / 31557600000)
-}
+};
