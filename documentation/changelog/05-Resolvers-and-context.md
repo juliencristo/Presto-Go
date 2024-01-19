@@ -53,7 +53,6 @@ We'll add a basic implementation of each resolver.
 
 ```typescript
 import prisma from "../../prisma/client";
-import { PrismaPromise } from "@prisma/client";
 
 import { Person } from "../dataset/types";
 import people from "../dataset/people";
@@ -65,10 +64,10 @@ export default {
     people.find((person) => person.id === id),
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
-  restaurants: (): PrismaPromise<any> => prisma.restaurant.findMany(),
-  managers: (): PrismaPromise<any>  => prisma.manager.findMany(),
-  cities: (): PrismaPromise<any>  => prisma.city.findMany(),
-  cuisines: (): PrismaPromise<any>  => prisma.cuisine.findMany(),
+  restaurants: () => prisma.restaurant.findMany(),
+  managers: () => prisma.manager.findMany(),
+  cities: () => prisma.city.findMany(),
+  cuisines: () => prisma.cuisine.findMany(),
 };
 ```
 
@@ -133,12 +132,10 @@ Our restaurants have 3 relations: `city`, `cuisines` and `manager`. We'll add th
 <summary><code>src/resolvers/types/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 import prisma from "../../../prisma/client";
 
 export default {
-  city: ({cityId}: { cityId: number }): PrismaPromise<any> =>
+  city: ({cityId}: { cityId: number }) =>
     prisma.city.findUnique({
       where: {
         id: cityId
@@ -160,13 +157,11 @@ The `cuisines` relation is a bit different. It is a many-to-many relation, so we
 <summary>Not efficient: <code>src/resolvers/types/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 import prisma from "../../../prisma/client";
 
 export default {
   // (...)
-  cuisines: ({id}: { id: number }): PrismaPromise<any> =>
+  cuisines: ({id}: { id: number }) =>
     prisma.cuisine.findMany({
       where: {
         restaurants: {
@@ -192,13 +187,11 @@ We can do better by using the `include` option of Prisma or using the fluent API
 <summary>More efficient: <code>src/resolvers/types/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 import prisma from "../../../prisma/client";
 
 export default {
   // (...)
-  cuisines: ({id}: { id: number }): PrismaPromise<any> =>
+  cuisines: ({id}: { id: number }) =>
     prisma.restaurant.findUnique({
       where: {
         id
@@ -300,8 +293,6 @@ We'll go back to our `src/resolvers` folder and use the `context` to get the `Pr
 <summary><code>src/resolvers/Query.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 import { Person } from "../dataset/types";
 import people from "../dataset/people";
 
@@ -312,10 +303,10 @@ export default {
     people.find((person) => person.id === id),
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
-  restaurants: (_:any, __: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany(),
-  managers: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.manager.findMany(),
-  cities: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany(),
-  cuisines: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.cuisine.findMany(),
+  restaurants: (_:any, __: any, { prisma }) => prisma.restaurant.findMany(),
+  managers: (_:any, __: any, { prisma }) => prisma.manager.findMany(),
+  cities: (_:any, __: any, { prisma }) => prisma.city.findMany(),
+  cuisines: (_:any, __: any, { prisma }) => prisma.cuisine.findMany(),
 };
 ```
 
@@ -326,22 +317,20 @@ export default {
 <summary><code>src/resolvers/types/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
-  city: ({cityId}: { cityId: number }, _: any, {prisma}): PrismaPromise<any> =>
+  city: ({cityId}: { cityId: number }, _: any, {prisma}) =>
     prisma.city.findUnique({
       where: {
         id: cityId
       }
     }),
-  manager: ({managerId}: { managerId: number }, _: any, {prisma}): PrismaPromise<any> =>
+  manager: ({managerId}: { managerId: number }, _: any, {prisma}) =>
     prisma.manager.findUnique({
       where: {
         id: managerId
       }
     }),
-  cuisines: ({id}: { id: number }, _: any, {prisma}): PrismaPromise<any> =>
+  cuisines: ({id}: { id: number }, _: any, {prisma}) =>
     prisma.restaurant.findUnique({
       where: {id}
     }).cuisines()
@@ -361,10 +350,8 @@ As we did for the `Restaurant` type, we'll create a `City.ts` file in the `src/r
 <summary><code>src/resolvers/types/City.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
-  restaurants: ({ id }: { id: number }, _: any, { prisma }): PrismaPromise<any> =>
+  restaurants: ({ id }: { id: number }, _: any, { prisma }) =>
     prisma.city.findUnique({
       where: { id }
     }).restaurants()
@@ -475,8 +462,6 @@ Then, we'll add the resolvers to the `src/resolvers/Query.ts` file.
 <summary><code>src/resolvers/Query.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 import { Person } from "../dataset/types";
 import people from "../dataset/people";
 
@@ -487,16 +472,16 @@ export default {
     people.find((person) => person.id === id),
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
-  restaurants: (_:any, __: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany(),
-  restaurant: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.restaurant.findUnique({
+  restaurants: (_:any, __: any, { prisma }) => prisma.restaurant.findMany(),
+  restaurant: (_:any, {id}: { id: number }, { prisma }) => prisma.restaurant.findUnique({
     where: {id}
   }),
-  managers: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.manager.findMany(),
-  cities: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany(),
-  city: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.city.findUnique({
+  managers: (_:any, __: any, { prisma })  => prisma.manager.findMany(),
+  cities: (_:any, __: any, { prisma })  => prisma.city.findMany(),
+  city: (_:any, {id}: { id: number }, { prisma }) => prisma.city.findUnique({
     where: {id}
   }),
-  cuisines: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.cuisine.findMany(),
+  cuisines: (_:any, __: any, { prisma }) => prisma.cuisine.findMany(),
 };
 ```
 
@@ -573,8 +558,6 @@ We can now use the `where` argument in the resolvers.
 <summary><code>src/resolvers/Query.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 import { Person } from "../dataset/types";
 import people from "../dataset/people";
 
@@ -585,16 +568,16 @@ export default {
     people.find((person) => person.id === id),
   // The queries could also be named getRestaurants, getRestaurant, etc...
   // It must match the name of the queries in the schema.
-  restaurants: (_:any, { where }: any, { prisma }): PrismaPromise<any> => prisma.restaurant.findMany({ where }),
-  restaurant: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.restaurant.findUnique({
+  restaurants: (_:any, { where }: any, { prisma }) => prisma.restaurant.findMany({ where }),
+  restaurant: (_:any, {id}: { id: number }, { prisma }) => prisma.restaurant.findUnique({
     where: {id}
   }),
-  managers: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.manager.findMany(),
-  cities: (_:any,  { where }: any, { prisma }): PrismaPromise<any>  => prisma.city.findMany({ where }),
-  city: (_:any, {id}: { id: number }, { prisma }): PrismaPromise<any>  => prisma.city.findUnique({
+  managers: (_:any, __: any, { prisma })  => prisma.manager.findMany(),
+  cities: (_:any,  { where }: any, { prisma }) => prisma.city.findMany({ where }),
+  city: (_:any, {id}: { id: number }, { prisma }) => prisma.city.findUnique({
     where: {id}
   }),
-  cuisines: (_:any, __: any, { prisma }): PrismaPromise<any>  => prisma.cuisine.findMany(),
+  cuisines: (_:any, __: any, { prisma }) => prisma.cuisine.findMany(),
 };
 ```
 
