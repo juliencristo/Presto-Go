@@ -17,7 +17,6 @@ input CityWhereInput {
     postcode: String
     latitude: Float
     longitude: Float
-    restaurantsIds: [Int!]
 }
 
 input NewCity {

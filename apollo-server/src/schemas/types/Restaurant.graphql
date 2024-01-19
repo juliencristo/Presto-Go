@@ -16,7 +16,6 @@ input RestaurantNameFilter {
     equals: String
 }
 
-
 input RestaurantWhereInput {
     id: Int
     name: RestaurantNameFilter

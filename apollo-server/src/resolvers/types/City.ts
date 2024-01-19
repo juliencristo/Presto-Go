@@ -1,7 +1,5 @@
-import { PrismaPromise } from "@prisma/client";
-
 export default {
-  restaurants: ({id}: { id: number }, _: any, {prisma}): PrismaPromise<any> =>
+  restaurants: ({id}: { id: number }, _: any, {prisma}) =>
     prisma.city.findUnique({
       where: {id}
     }).restaurants(),

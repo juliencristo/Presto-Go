@@ -129,10 +129,8 @@ We could add the resolvers for the `createRestaurant` and the `createCity` mutat
 <summary><code>src/resolvers/mutations/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
-  createRestaurant: (_: any, {data}: any, {prisma}): PrismaPromise<any> => {
+  createRestaurant: (_: any, {data}: any, {prisma}) => {
     // Extract the cuisinesIds from the data object, and set the rest of the data to the restaurant object
     const {cuisinesIds, ...restaurant} = data;
     if (cuisinesIds && cuisinesIds.length) {
@@ -158,10 +156,8 @@ We will do the same for the `createCity` mutation.
 <summary><code>src/resolvers/mutations/City.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
-  createCity: (_: any, {data}: any, {prisma}): PrismaPromise<any> => prisma.city.create({data})
+  createCity: (_: any, {data}: any, {prisma}) => prisma.city.create({data})
 };
 ```
 
@@ -322,11 +318,9 @@ We will add the resolvers for the `updateRestaurant` and the `updateCity` mutati
 <summary><code>src/resolvers/mutations/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
     // (...)
-  updateRestaurant: (_: any, {data}: any, {prisma}): PrismaPromise<any> => {
+  updateRestaurant: (_: any, {data}: any, {prisma}) => {
     // Extract the cuisinesIds from the data object, and set the rest of the data to the restaurant object
     const {cuisinesIds, ...restaurant} = data;
     if (cuisinesIds && cuisinesIds.length) {
@@ -349,11 +343,9 @@ export default {
 <summary><code>src/resolvers/mutations/City.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
   // (...)
-  updateCity: (_: any, {data}: any, {prisma}): PrismaPromise<any> => prisma.city.update({where: {id: data.id}, data}),
+  updateCity: (_: any, {data}: any, {prisma}) => prisma.city.update({where: {id: data.id}, data}),
 };
 ```
 
@@ -437,13 +429,11 @@ We will add the resolvers for the `deleteRestaurant` and the `deleteCity` mutati
 <summary><code>src/resolvers/mutations/Restaurant.ts</code></summary>
 
 ```typescript
-import { PrismaPromise } from "@prisma/client";
-
 export default {
     // (...)
   deleteRestaurant: (_: any, {id}: {
     id: number
-  }, {prisma}): PrismaPromise<any> => prisma.restaurant.delete({where: {id}})
+  }, {prisma}) => prisma.restaurant.delete({where: {id}})
 };
 ```
 
