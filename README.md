@@ -19,6 +19,11 @@
 - Day 02 (Coming soon...)
 - Day 03 (Coming soon...)
 
+## Changelog
+
+- [01 - Getting started](./documentation/changelog/01-Getting-started.md)
+- [02 - Types and resolvers](./documentation/changelog/02-Types-and-resolvers.md)
+
 ---
 
 ## Compétences visées
