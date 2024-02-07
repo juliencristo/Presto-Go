@@ -448,8 +448,12 @@ Then, we'll create a function to read the files:
 
 
 ```ts
-import { readFileSync } from 'fs';
-import path from "path";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { join, dirname } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 // (...)
 
@@ -466,24 +470,28 @@ Now, we just have to use the `read` with the desired key to read the file, then 
 <summary><code>src/schemas/index.ts</code></summary>
 
 ```ts
-import { readFileSync } from 'fs';
-import path from "path";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { join, dirname } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const configuration = {
-    types: {
-        repository: "./types",
-        files: ["City", "Cuisine", "Manager", "Restaurant", "Person"]
-    },
-    queries: {
-        repository: "./",
-        files: ["Query"]
-    }
+  types: {
+    repository: "./types",
+    files: ["City", "Cuisine", "Manager", "Restaurant", "Person"]
+  },
+  queries: {
+    repository: "./",
+    files: ["Query"]
+  }
 };
 
 // Function to read files synchronously:
 function read(type: string) {
-    const { repository, files } = configuration[type];
-    return files.map((file: any) => readFileSync(path.join(__dirname, repository, `${file}.gql`))).join("\n");
+  const {repository, files} = configuration[type];
+  return files.map((file: any) => readFileSync(join(__dirname, repository, `${file}.graphql`))).join("\n");
 }
 
 // Schemas/types being used in the GraphQL API:

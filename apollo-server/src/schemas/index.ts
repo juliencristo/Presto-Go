@@ -1,5 +1,9 @@
-import { readFileSync } from 'fs';
-import path from "path";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { join, dirname } from "path";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 const configuration = {
     types: {
@@ -14,8 +18,8 @@ const configuration = {
 
 // Function to read files synchronously:
 function read(type: string) {
-    const { repository, files } = configuration[type];
-    return files.map((file: any) => readFileSync(path.join(__dirname, repository, `${file}.gql`))).join("\n");
+    const {repository, files} = configuration[type];
+    return files.map((file: any) => readFileSync(join(__dirname, repository, `${file}.graphql`))).join("\n");
 }
 
 // Schemas/types being used in the GraphQL API:

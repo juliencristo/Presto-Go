@@ -1,5 +1,7 @@
 # Presto'Go
 
+> [How to start the project](./how-to-start-the-project.md)
+
 ## Tools and technologies used
 - [Docker](https://www.docker.com/)
 - [Docker Compose](https://docs.docker.com/compose/)
