@@ -1,0 +1,14 @@
+{
+  "name": "presto-go",
+  "version": "1.0.0",
+  "scripts": {
+    "docker:execute": "docker compose exec apollo-server npx",
+    "docker:install": "docker compose exec apollo-server npm install",
+    "docker:uninstall": "docker compose exec apollo-server npm uninstall",
+    "docker:start": "docker compose up -d --build",
+    "docker:stop": "docker compose down",
+    "docker:restart": "docker compose restart",
+    "docker:reset": "docker compose down -v && npm run docker:start"
+  },
+  "license": "ISC"
+}
