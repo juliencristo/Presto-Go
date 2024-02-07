@@ -23,6 +23,7 @@
 - [01 - Getting started](./documentation/changelog/01-Getting-started.md)
 - [02 - Types and resolvers](./documentation/changelog/02-Types-and-resolvers.md)
 - [03 - Challenge #01](./documentation/changelog/03-Challenge-D01.md)
+- [04 - Challenge  #01 - Correction](./documentation/changelog/04-Challenge-D01-Correction.md)
 
 ---
 
