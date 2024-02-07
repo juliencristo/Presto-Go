@@ -4,7 +4,7 @@
 
 We'll set up Apollo Server with TypeScript in `src/types.ts`.
 
-## 1. Define our GraphQL schema
+## 1. Defining our GraphQL schema
 
 Before we start the Apollo Server, we need to define the GraphQL schema. 
 This schema will be required in the configuration object used to instantiate the Apollo Server.
@@ -39,7 +39,7 @@ Explanations:
 - The `Person` type defines the queryable fields for every person in our data source. We note that the `partner` field is of type `Person`. This is a recursive type. It means that a person can have a partner which is also a person.
 - The `Query` type is special: it lists all the available queries that clients can execute, along with the return type for each. In this case, the `people` query returns an array of zero or more person (defined above as `Person`).
 
-## 2. Start the Apollo Server
+## 2. Starting the Apollo Server
 
 Now that we have defined the GraphQL schema, we can start the Apollo Server.
 
@@ -160,9 +160,9 @@ We also note that the `people` query is still available in the playground and st
 
 ⚡ The idea is simple, our GraphQL schema (`typeDefs`) defines the shape of our data. The `resolvers` tell the server how to fetch the data associated with a particular type.
 
-## 4. Add a data source
+## 4. Adding a data source
 
-### 4.1 Create a data source
+### 4.1 Creating a data source
 
 Now that we have a GraphQL schema and a resolver, we can add a data source.
 We'll use a simple array of people.
@@ -209,7 +209,7 @@ export default people;
 
 </details>
 
-### 4.2 Add and resolve the data source
+### 4.2 Adding and resolving the data source
 
 Now that we have a data source, we can add it to the resolver of the `people` query.
 <details>
@@ -286,7 +286,7 @@ GraphQL is a strongly typed language. It means that we can't return a value that
 
 As we can see, if we want to resolve the `partner` field, we need to define a resolver (using a function) for the `partner` field in the `Person` type.
 
-### 4.3 Resolve a specific person with the `id` argument
+### 4.3 Resolving a specific person with the `id` argument
 
 Before trying to resolve the `partner` field, let's try to resolve a specific person with the `id` argument. In some cases, we may want to get a specific person instead of all the people.
 
