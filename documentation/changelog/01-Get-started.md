@@ -1,10 +1,10 @@
-# 01 - Get started
+# 01 - Getting started
 
 > 💡 Despite minor differences, the following steps follow the [Get started with Apollo Server](https://www.apollographql.com/docs/apollo-server/getting-started) guide.
 
-## 1. Initialize a Node.js project with Apollo Server
+## 1. Initializing a Node.js project with Apollo Server
 
-### 1.1. Initialize a Node.js project with Apollo Server
+### 1.1. Initializing a Node.js project with Apollo Server
 
 First, we initialize a Node.js project in the `apollo-server` folder.
 
@@ -99,7 +99,7 @@ Finally, we update the `package.json` file to add the `compile`, `start` and `wa
 
 </details>
 
-## 2. Create a Docker Compose file
+## 2. Creating a Docker Compose file
 
 We'll use 2 services:
 - A database: Postgres with PostGIS extension
