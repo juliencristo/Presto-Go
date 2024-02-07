@@ -17,6 +17,10 @@
 - Day 2 (Coming soon...)
 - Day 3 (Coming soon...)
 
+## Changelog
+
+- [01 - Getting started](./documentation/changelog/01-Getting-started.md)
+
 ---
 
 ## Compétences visées
