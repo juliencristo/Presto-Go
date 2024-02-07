@@ -20,6 +20,7 @@
 ## Changelog
 
 - [01 - Getting started](./documentation/changelog/01-Getting-started.md)
+- [02 - Types and resolvers](./documentation/changelog/02-Types-and-resolvers.md)
 
 ---
 
