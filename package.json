@@ -7,6 +7,7 @@
     "docker:uninstall": "docker compose exec apollo-server npm uninstall",
     "prisma:initiate": "npm run docker:execute prisma generate && npm run docker:execute prisma migrate dev --name init && npm run docker:execute prisma db seed",
     "docker:start": "cp .env.example .env && cp ./apollo-server/.env.example ./apollo-server/.env && docker compose up -d --build",
+    "windocker:start": "copy .env.example .env && copy .\\apollo-server\\.env.example .\\apollo-server\\.env && docker compose up -d --build",
     "docker:stop": "docker compose down",
     "docker:restart": "docker compose restart",
     "docker:reset": "docker compose down -v && npm run docker:start && npm run prisma:initiate"

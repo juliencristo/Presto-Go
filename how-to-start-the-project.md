@@ -9,6 +9,8 @@ npm run docker:start
 npm run prisma:initiate
 ```
 
+> ⚠️ If you have issue on a Windows environment, you can use `windocker:start` instead of `docker:start`.
+
 A few commands are available to stop, restart, or reset the containers:
 
 ```bash
