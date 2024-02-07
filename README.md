@@ -26,6 +26,7 @@
 - [04 - Challenge  #01 - Correction](./documentation/changelog/04-Challenge-D01-Correction.md)
 - [05 - Resolvers and context](./documentation/changelog/05-Resolvers-and-context.md)
 - [06 - Mutations](./documentation/changelog/06-Mutations.md)
+- [07 - Challenge #02](./documentation/changelog/07-Challenge-D02.md)
 
 ---
 
