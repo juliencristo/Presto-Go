@@ -11,4 +11,6 @@ COPY ./apollo-server ./
 
 EXPOSE 4005
 
+RUN npx prisma generate
+
 CMD ["npm", "run", "watch", "--host", "0.0.0.0"]
