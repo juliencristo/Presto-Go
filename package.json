@@ -10,7 +10,8 @@
     "windocker:start": "copy .env.example .env && copy .\\apollo-server\\.env.example .\\apollo-server\\.env && docker compose up -d --build",
     "docker:stop": "docker compose down",
     "docker:restart": "docker compose restart",
-    "docker:reset": "docker compose down -v && npm run docker:start && npm run prisma:initiate"
+    "docker:reset": "docker compose down -v && npm run docker:start && npm run prisma:initiate",
+    "windocker:reset": "docker compose down -v && npm run windocker:start && npm run prisma:initiate"
   },
   "license": "ISC"
 }
