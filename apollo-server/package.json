@@ -6,7 +6,8 @@
   "scripts": {
     "compile": "tsc",
     "start": "npm run compile && node ./dist/index.js",
-    "watch": "tsx watch ./src/index.ts"
+    "watch": "tsx watch ./src/index.ts",
+    "format": "prettier --write \"src/**/*.ts\""
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -17,12 +18,16 @@
   "type": "module",
   "dependencies": {
     "@apollo/server": "^4.10.0",
+    "@graphql-tools/graphql-file-loader": "^8.0.1",
+    "@graphql-tools/load": "^8.0.2",
     "@prisma/client": "^5.8.1",
+    "axios": "^1.7.7",
     "graphql": "^16.8.1"
   },
   "devDependencies": {
     "@faker-js/faker": "^8.3.1",
     "@types/node": "^20.11.1",
+    "prettier": "^3.3.3",
     "prisma": "^5.8.1",
     "ts-node": "^10.9.2",
     "tsx": "^4.7.0",

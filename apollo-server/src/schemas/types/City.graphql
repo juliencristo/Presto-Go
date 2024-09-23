@@ -9,6 +9,7 @@ type City {
     postcode: String!
     coordinates: Coordinates!
     restaurants: [Restaurant!]
+    weather: Weather!
 }
 
 input CityWhereInput {

@@ -5,7 +5,9 @@ type Query {
     restaurants(where: RestaurantWhereInput): [Restaurant!]!
     restaurant(id: Int!): Restaurant
     managers: [Manager!]!
+    manager(id: Int!): Manager
     cities(where: CityWhereInput): [City!]!
     city(id: Int!): City
     cuisines: [Cuisine!]!,
+    cuisine(id: Int!): Cuisine
 }

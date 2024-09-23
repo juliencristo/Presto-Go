@@ -6,3 +6,17 @@ type Manager {
     lastname: String!
     restaurants: [Restaurant!]
 }
+
+input NewManager {
+    email: String!
+    phone: String!
+    firstname: String!
+    lastname: String!
+}
+
+input UpdatedManager {
+    email: String
+    phone: String
+    firstname: String
+    lastname: String
+}

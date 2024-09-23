@@ -2,11 +2,8 @@ import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import { PrismaClient } from "@prisma/client";
 
-import prisma from "../prisma/client";
-
 import typeDefs from "./schemas";
 import resolvers from "./resolvers";
-
 
 interface Context {
   prisma: PrismaClient;
@@ -14,18 +11,18 @@ interface Context {
 
 const server = new ApolloServer<Context>({
   typeDefs,
-  resolvers
+  resolvers,
 });
 
 // Passing an ApolloServer instance to the `startStandaloneServer` function:
 //  1. Creates an Express app
 //  2. Installs your ApolloServer instance as middleware
 //  3. Prepares your app to handle incoming requests
-const {url} = await startStandaloneServer(server, {
-  listen: {port: 4005},
+const { url } = await startStandaloneServer(server, {
+  listen: { port: 4005 },
   context: async () => {
-    return {prisma};
-  }
+    return { prisma: new PrismaClient() };
+  },
 });
 
 console.log(`🚀  Server ready at: ${url}`);

@@ -1,18 +1,22 @@
+import { City, Cuisine, Manager, Restaurant } from "@prisma/client";
+
 export default {
-  city: ({cityId}: { cityId: number }, _: any, {prisma}) =>
+  city: ({ cityId }: Restaurant, _: any, { prisma }): Promise<City> =>
     prisma.city.findUnique({
       where: {
-        id: cityId
-      }
+        id: cityId,
+      },
     }),
-  manager: ({managerId}: { managerId: number }, _: any, {prisma}) =>
+  manager: ({ managerId }: Restaurant, _: any, { prisma }): Promise<Manager> =>
     prisma.manager.findUnique({
       where: {
-        id: managerId
-      }
+        id: managerId,
+      },
     }),
-  cuisines: ({id}: { id: number }, _: any, {prisma}) =>
-    prisma.restaurant.findUnique({
-      where: {id}
-    }).cuisines()
+  cuisines: ({ id }: Restaurant, _: any, { prisma }): Promise<Cuisine[]> =>
+    prisma.restaurant
+      .findUnique({
+        where: { id },
+      })
+      .cuisines(),
 };

@@ -5,4 +5,9 @@ type Mutation {
     createCity(data: NewCity!): City
     updateCity(data: UpdatedCity!): City
     deleteCity(id: Int, postcode: String): City
+    createManager(data: NewManager!): Manager
+    updateManager(id: Int!, data: UpdatedManager): Manager
+    deleteManager(id: Int): Manager,
+    createCuisine(label: String): Cuisine
+    deleteCuisine(id: Int!): Cuisine
 }
