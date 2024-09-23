@@ -1,0 +1,24 @@
+### Get
+GET http://localhost:3000/get
+
+### Set
+PATCH http://localhost:3000/set/1
+Content-Type: application/json
+
+{
+    "label": "new label 1"
+}
+
+### Set with cache delete
+PATCH http://localhost:3000/set/1?delete_cache=true
+Content-Type: application/json
+
+{
+    "label": "new label 1"
+}
+
+### Memoization
+GET http://localhost:3000/memoize
+
+### Cache control
+GET http://localhost:3000/cache-control

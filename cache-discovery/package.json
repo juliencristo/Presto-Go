@@ -1,0 +1,20 @@
+{
+  "name": "cache-discovery",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "DEBUG=*,-express*,-nodemon*,-body-parser*,-send npx nodemon"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "debug": "^4.3.4",
+    "dotenv": "^16.0.0",
+    "express": "^4.17.3",
+    "memoizee": "^0.4.15",
+    "node-cache": "^5.1.2",
+    "pug": "^3.0.2"
+  }
+}

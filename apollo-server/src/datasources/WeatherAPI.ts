@@ -1,4 +1,9 @@
-import axios from "axios";
+import {
+  AugmentedRequest,
+  CacheOptions,
+  RESTDataSource,
+} from "@apollo/datasource-rest";
+import { ValueOrPromise } from "@apollo/datasource-rest/dist/RESTDataSource";
 
 export type Weather = {
   forecast: {
@@ -10,13 +15,10 @@ export type Weather = {
 
 // Asynchronous method 'findByCoordinates' is defined to fetch weather forecast for given coordinates.
 // It is an object that should contain 'latitude' and 'longitude' properties.
-class WeatherAPI {
-  // Axios instance is created with pre-configured "baseURL" for tomorrow's API.
-  static api = axios.create({
-    baseURL: "https://api.tomorrow.io/v4/weather",
-  });
+class WeatherAPI extends RESTDataSource {
+  override baseURL = "https://api.tomorrow.io/v4/";
 
-  static getCondition(weatherCode): string {
+  private getCondition(weatherCode): string {
     return {
       "0": "Unknown",
       "1000": "Clear, Sunny",
@@ -45,28 +47,37 @@ class WeatherAPI {
     }[weatherCode];
   }
 
-  static async findByCoordinates({
+  async findByCoordinates({
     latitude,
     longitude,
   }: {
     latitude: number;
     longitude: number;
   }): Promise<Weather> {
-    // Build the URL for the API request. Uses latitude and longitude and the API key from environment variables.
-    const url: string = `/forecast?location=${latitude},${longitude}&timesteps=daily&units=metric&apikey=${process.env.WEATHER_API_KEY}`;
-
-    // Send a GET request to the constructed URL and destructure 'data' from the response.
-    const { data } = await WeatherAPI.api.get(url);
+    const data = await this.get("weather/forecast", {
+      params: {
+        location: `${latitude},${longitude}`,
+        timesteps: "daily",
+        units: "metric",
+      },
+    });
 
     const forecast = data.timelines.daily.map(({ time, values }) => {
       return {
         date: new Date(time),
         temperature: values.temperatureAvg,
-        condition: WeatherAPI.getCondition(values.weatherCodeMax),
+        condition: this.getCondition(values.weatherCodeMax),
       };
     });
 
     return { forecast };
+  }
+
+  protected willSendRequest(
+    path: string,
+    requestOpts: AugmentedRequest<CacheOptions>,
+  ): ValueOrPromise<void> {
+    requestOpts.params.set("apikey", process.env.WEATHER_API_KEY);
   }
 }
 

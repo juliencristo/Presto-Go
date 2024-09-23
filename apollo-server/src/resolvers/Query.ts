@@ -1,3 +1,5 @@
+import { cacheControlFromInfo } from '@apollo/cache-control-types';
+
 import { Person } from "../dataset/types";
 import people from "../dataset/people";
 import { City, Cuisine, Manager, Restaurant } from "@prisma/client";
@@ -21,8 +23,11 @@ export default {
     }),
   managers: (_: any, __: any, { prisma }): Promise<Manager[]> =>
     prisma.manager.findMany(),
-  manager: (_: any, { id }: { id: number }, { prisma }): Promise<Manager> =>
-    prisma.manager.findUnique({ where: { id } }),
+  manager: (_: any, { id }: { id: number }, { prisma }, info): Promise<Manager> => {
+    const cacheControl = cacheControlFromInfo(info);
+    cacheControl.setCacheHint({ maxAge: 480 });
+    return prisma.manager.findUnique({ where: { id } })
+  },
   cities: (_: any, { where }: any, { prisma }): Promise<City[]> =>
     prisma.city.findMany({ where }),
   city: (_: any, { id }: { id: number }, { prisma }): Promise<City> =>

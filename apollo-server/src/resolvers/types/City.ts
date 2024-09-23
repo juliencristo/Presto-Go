@@ -1,5 +1,5 @@
 import { City, Restaurant } from "@prisma/client";
-import WeatherAPI from "../../services/WeatherAPI";
+import WeatherAPI from "../../datasources/WeatherAPI";
 
 export default {
   restaurants: ({ id }: City, _: any, { prisma }): Promise<Restaurant[]> =>
@@ -22,7 +22,7 @@ export default {
     latitude: number;
     longitude: number;
   } => ({ latitude, longitude }),
-  weather: ({ latitude, longitude }: City) => {
-    return WeatherAPI.findByCoordinates({ latitude, longitude });
+  weather: ({ latitude, longitude }: City, args, { sources }) => {
+    return sources.weather.findByCoordinates({ latitude, longitude });
   },
 };

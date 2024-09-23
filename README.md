@@ -16,7 +16,7 @@
 ## Challenges
 - [Day 01](./documentation/challenges/D01.md)
 - [Day 02](./documentation/challenges/D02.md)
-- Day 03 (Coming soon...)
+- [Day 03](./documentation/challenges/D03.md)
 
 ## Changelog
 
@@ -27,8 +27,11 @@
 - [05 - Resolvers and context](./documentation/changelog/05-Resolvers-and-context.md)
 - [06 - Mutations](./documentation/changelog/06-Mutations.md)
 - [07 - Challenge #02](./documentation/changelog/07-Challenge-D02.md)
+- [08 - Challenge #02 - Correction](./documentation/changelog/08-Challenge-D02-Correction.md)
+- [09 - RESTDataSource](./documentation/changelog/09-RESTDataSource.md)
+- [10 - Directives and server-side caching](./documentation/changelog/10-Directives-and-server-side-caching.md)
+- [11 - Challenge #03](./documentation/changelog/11-Challenge-D03.md)
 
----
 
 ## Compétences visées
 - [ ] CP 1 : Installer et configurer son environnement de travail en fonction du projet
