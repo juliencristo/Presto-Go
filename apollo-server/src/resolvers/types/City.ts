@@ -1,13 +1,14 @@
 import { City, Restaurant } from "@prisma/client";
 import WeatherAPI from "../../datasources/WeatherAPI";
+import { Context } from "../..";
 
 export default {
-  restaurants: ({ id }: City, _: any, { prisma }): Promise<Restaurant[]> =>
-    prisma.city
-      .findUnique({
-        where: { id },
-      })
-      .restaurants(),
+  restaurants: (
+    { id }: City,
+    _: any,
+    { sources }: Context,
+  ): Promise<Restaurant[]> =>
+    sources.database.city.getRelated(id, "restaurants"),
   /* This is an alternative way to write the resolver:
     prisma.restaurants.findMany({
       where: {

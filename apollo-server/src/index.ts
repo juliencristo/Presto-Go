@@ -1,17 +1,24 @@
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
-import { PrismaClient } from "@prisma/client";
+import { City, Cuisine, Manager, Restaurant } from "@prisma/client";
 import { RESTDataSource } from "@apollo/datasource-rest";
 
 import typeDefs from "./schemas";
 import resolvers from "./resolvers";
 import WeatherAPI from "./datasources/WeatherAPI";
+import DataSource from "./datasources/DataSource.interface";
+import PersonDataSource from "./datasources/PersonDataSource";
+import prisma from "../prisma/client";
+import PrismaDataSource, { DSType } from "./datasources/PrimaDataSource";
 
-interface Context {
-  prisma: PrismaClient;
+export interface Context {
   sources: {
-    weather: RESTDataSource;
-    [key: string]: RESTDataSource | any;
+    rest: {
+      weather: RESTDataSource;
+    };
+    database: {
+      [key: string]: DataSource;
+    };
   };
 }
 
@@ -29,9 +36,17 @@ const { url } = await startStandaloneServer(server, {
   context: async () => {
     const { cache } = server;
     return {
-      prisma: new PrismaClient(),
       sources: {
-        weather: new WeatherAPI({ cache }),
+        rest: {
+          weather: new WeatherAPI({ cache }),
+        },
+        database: {
+          person: new PersonDataSource(),
+          restaurant: new PrismaDataSource<Restaurant>(DSType.Restaurant),
+          city: new PrismaDataSource<City>(DSType.City),
+          manager: new PrismaDataSource<Manager>(DSType.Manager),
+          cuisine: new PrismaDataSource<Cuisine>(DSType.Cuisine),
+        },
       },
     };
   },

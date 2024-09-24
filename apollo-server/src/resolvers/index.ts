@@ -17,5 +17,5 @@ export default {
   Restaurant,
   City,
   Manager,
-  Cuisine
+  Cuisine,
 };

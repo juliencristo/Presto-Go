@@ -22,6 +22,7 @@
     "@graphql-tools/graphql-file-loader": "^8.0.1",
     "@graphql-tools/load": "^8.0.2",
     "@prisma/client": "^5.8.1",
+    "dataloader": "^2.2.2",
     "graphql": "^16.8.1"
   },
   "devDependencies": {
