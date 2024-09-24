@@ -1,6 +1,8 @@
 import Person from "./types/Person";
 import Restaurant from "./types/Restaurant";
 import City from "./types/City";
+import Manager from "./types/Manager";
+import Cuisine from "./types/Cuisine";
 
 import Date from "./scalars/Date.scalar";
 
@@ -14,4 +16,6 @@ export default {
   Person,
   Restaurant,
   City,
+  Manager,
+  Cuisine
 };

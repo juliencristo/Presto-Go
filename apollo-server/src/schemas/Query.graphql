@@ -4,7 +4,7 @@ type Query {
     person(id: Int!): Person
     restaurants(where: RestaurantWhereInput): [Restaurant!]!
     restaurant(id: Int!): Restaurant
-    managers: [Manager!]!
+    managers(where: ManagerWhereInput): [Manager!]!
     manager(id: Int!): Manager
     cities(where: CityWhereInput): [City!]!
     city(id: Int!): City

@@ -21,8 +21,8 @@ export default {
     prisma.restaurant.findUnique({
       where: { id },
     }),
-  managers: (_: any, __: any, { prisma }): Promise<Manager[]> =>
-    prisma.manager.findMany(),
+  managers: (_: any, { where }: any, { prisma }): Promise<Manager[]> =>
+    prisma.manager.findMany({ where }),
   manager: (_: any, { id }: { id: number }, { prisma }, info): Promise<Manager> => {
     const cacheControl = cacheControlFromInfo(info);
     cacheControl.setCacheHint({ maxAge: 480 });

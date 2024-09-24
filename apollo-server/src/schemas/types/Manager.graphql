@@ -7,6 +7,14 @@ type Manager {
     restaurants: [Restaurant!]
 }
 
+input ManagerWhereInput {
+    id: Int
+    email: String
+    phone: String
+    firstname: String
+    lastname: String
+}
+
 input NewManager {
     email: String!
     phone: String!
@@ -15,6 +23,7 @@ input NewManager {
 }
 
 input UpdatedManager {
+    id: Int!
     email: String
     phone: String
     firstname: String

@@ -1,12 +1,12 @@
 type Restaurant @cacheControl(maxAge: 240) {
     id: Int!
-    name: String! 
+    name: String!
     description: String!
     terrace: Boolean!
     address: String!
-    city: City!
-    manager: Manager!
-    cuisines: [Cuisine!]
+    city: City! @cacheControl(maxAge: 480)
+    manager: Manager! @cacheControl(maxAge: 480)
+    cuisines: [Cuisine!] @cacheControl(maxAge: 480)
 }
 
 input RestaurantNameFilter {
