@@ -31,5 +31,15 @@ services:
     networks:
       - presto-network
 
+  what-to-do:
+    build:
+      context: .
+      dockerfile: docker-configuration/what-to-do/Dockerfile
+    volumes:
+      - ./what-to-do:/app/what-to-do
+      - /app/what-to-do/node_modules
+    ports:
+      - "8081:8081"
+
 volumes:
   postgresql-data:

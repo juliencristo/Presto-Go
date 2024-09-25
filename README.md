@@ -17,7 +17,6 @@
 - [Day 01](./documentation/challenges/D01.md)
 - [Day 02](./documentation/challenges/D02.md)
 - [Day 03](./documentation/challenges/D03.md)
-- [Day 04](./documentation/challenges/D04.md)
 
 ## Changelog
 
@@ -35,7 +34,7 @@
 - [12 - Challenge #03 - Correction](./documentation/changelog/12-Challenge-D03-Correction.md)
 - [13 - Data sources](./documentation/changelog/13-Data-sources.md)
 - [14 - Batching and caching](./documentation/changelog/14-Batching-and-caching.md)
-- [15 - Challenge #04](./documentation/changelog/15-Challenge-D04.md)
+- [15 - Starts with React Native](./documentation/changelog/15-Starts-with-React-Native.md)
 
 ---
 
