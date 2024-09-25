@@ -1,31 +1,23 @@
-import { Restaurant } from "@prisma/client";
+import { MutationResolvers } from "../../types";
 
-export default {
-  createRestaurant: (
-    _: any,
-    { data }: any,
-    { prisma },
-  ): Promise<Restaurant> => {
+const RestaurantMutation: MutationResolvers = {
+  createRestaurant: (parent, { data }, { prisma }) => {
     // Extract the cuisinesIds from the data object, and set the rest of the data to the restaurant object
-    const { cuisinesIds, ...restaurant } = data;
+    const { cuisinesIds, ...restaurant } = data as any;
     if (cuisinesIds && cuisinesIds.length) {
       // Create the cuisines object with the connect key, and map the cuisinesIds to an array of objects with the id key
       restaurant.cuisines = {
-        connect: cuisinesIds.map((id: number) => ({ id })),
+        connect: cuisinesIds.map((id: number) => ({ id }))
       };
     }
     // Create the restaurant
     return prisma.restaurant.create({
-      data: restaurant,
+      data: restaurant
     });
   },
-  updateRestaurant: (
-    _: any,
-    { data }: any,
-    { prisma },
-  ): Promise<Restaurant> => {
+  updateRestaurant: (parent, { data }, { prisma }) => {
     // Extract the cuisinesIds from the data object, and set the rest of the data to the restaurant object
-    const { cuisinesIds, ...restaurant } = data;
+    const { cuisinesIds, ...restaurant } = data as any;
     if (cuisinesIds && cuisinesIds.length) {
       // Create the cuisines object with the set key, and map the cuisinesIds to an array of objects with the id key
       restaurant.cuisines = { set: cuisinesIds.map((id: number) => ({ id })) };
@@ -34,16 +26,11 @@ export default {
     // Update the restaurant
     return prisma.restaurant.update({
       where: { id: restaurant.id },
-      data: restaurant,
+      data: restaurant
     });
   },
-  deleteRestaurant: (
-    _: any,
-    {
-      id,
-    }: {
-      id: number;
-    },
-    { prisma },
-  ) => prisma.restaurant.delete({ where: { id } }),
+  deleteRestaurant: (parent, { id }, { prisma }) =>
+    prisma.restaurant.delete({ where: { id } })
 };
+
+export default RestaurantMutation;

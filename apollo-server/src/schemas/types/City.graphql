@@ -14,10 +14,17 @@ type City {
 
 input CityWhereInput {
     id: Int
-    name: String
+    name: CityNameFilter
     postcode: String
     latitude: Float
     longitude: Float
+}
+
+input CityNameFilter {
+    contains: String
+    startsWith: String
+    endsWith: String
+    equals: String
 }
 
 input NewCity {

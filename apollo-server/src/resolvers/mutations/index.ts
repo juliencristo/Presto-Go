@@ -1,14 +1,16 @@
-import Restaurant from "./Restaurant";
-import City from "./City";
-import Manager from "./Manager";
-import Cuisine from "./Cuisine";
+import { MutationResolvers } from "../../types";
+import RestaurantMutation from "./Restaurant.mutation.resolver";
+import CityMutation from "./City.mutation.resolver";
+import CuisineMutation from "./Cuisine.mutation.resolver";
+import ManagerMutation from "./Manager.mutation.resolver";
 
-const { createRestaurant, updateRestaurant, deleteRestaurant } = Restaurant;
-const { createCity, updateCity, deleteCity } = City;
-const { createManager, updateManager, deleteManager } = Manager;
-const { createCuisine, deleteCuisine } = Cuisine;
+const { createRestaurant, updateRestaurant, deleteRestaurant } =
+  RestaurantMutation;
+const { createCity, updateCity, deleteCity } = CityMutation;
+const { createManager, updateManager, deleteManager } = ManagerMutation;
+const { createCuisine, deleteCuisine } = CuisineMutation;
 
-export default {
+const Mutation: MutationResolvers = {
   createRestaurant,
   updateRestaurant,
   deleteRestaurant,
@@ -19,5 +21,7 @@ export default {
   updateManager,
   deleteManager,
   createCuisine,
-  deleteCuisine,
+  deleteCuisine
 };
+
+export default Mutation;

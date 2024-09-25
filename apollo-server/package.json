@@ -7,6 +7,7 @@
     "compile": "tsc",
     "start": "npm run compile && node ./dist/index.js",
     "watch": "tsx watch ./src/index.ts",
+    "generate": "graphql-codegen",
     "format": "prettier --write \"src/**/*.ts\""
   },
   "prisma": {
@@ -17,16 +18,18 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@apollo/datasource-rest": "^6.3.0",
+    "@apollo/datasource-rest": "^6.2.2",
     "@apollo/server": "^4.10.0",
-    "@graphql-tools/graphql-file-loader": "^8.0.1",
-    "@graphql-tools/load": "^8.0.2",
     "@prisma/client": "^5.8.1",
     "dataloader": "^2.2.2",
+    "dotenv": "^16.3.1",
     "graphql": "^16.8.1"
   },
   "devDependencies": {
     "@faker-js/faker": "^8.3.1",
+    "@graphql-codegen/cli": "^5.0.2",
+    "@graphql-codegen/typescript": "^4.0.9",
+    "@graphql-codegen/typescript-resolvers": "^4.2.1",
     "@types/node": "^20.11.1",
     "prettier": "^3.3.3",
     "prisma": "^5.8.1",

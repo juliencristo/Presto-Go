@@ -1,7 +1,7 @@
 import {
   AugmentedRequest,
   CacheOptions,
-  RESTDataSource,
+  RESTDataSource
 } from "@apollo/datasource-rest";
 import { ValueOrPromise } from "@apollo/datasource-rest/dist/RESTDataSource";
 
@@ -43,13 +43,13 @@ class WeatherAPI extends RESTDataSource {
       "7000": "Ice Pellets",
       "7101": "Heavy Ice Pellets",
       "7102": "Light Ice Pellets",
-      "8000": "Thunderstorm",
+      "8000": "Thunderstorm"
     }[weatherCode];
   }
 
   async findByCoordinates({
     latitude,
-    longitude,
+    longitude
   }: {
     latitude: number;
     longitude: number;
@@ -58,15 +58,15 @@ class WeatherAPI extends RESTDataSource {
       params: {
         location: `${latitude},${longitude}`,
         timesteps: "daily",
-        units: "metric",
-      },
+        units: "metric"
+      }
     });
 
     const forecast = data.timelines.daily.map(({ time, values }) => {
       return {
         date: new Date(time),
         temperature: values.temperatureAvg,
-        condition: this.getCondition(values.weatherCodeMax),
+        condition: this.getCondition(values.weatherCodeMax)
       };
     });
 
@@ -75,7 +75,7 @@ class WeatherAPI extends RESTDataSource {
 
   protected willSendRequest(
     path: string,
-    requestOpts: AugmentedRequest<CacheOptions>,
+    requestOpts: AugmentedRequest<CacheOptions>
   ): ValueOrPromise<void> {
     requestOpts.params.set("apikey", process.env.WEATHER_API_KEY);
   }

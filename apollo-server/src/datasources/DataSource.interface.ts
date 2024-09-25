@@ -1,6 +1,6 @@
-interface DataSource {
-  getOne: (id: number) => Promise<any>;
-  getMany: (where?: any) => Promise<any[]>;
+interface DataSource<T> {
+  getOne: (id: number) => Promise<T>;
+  getMany: (where?: any) => Promise<T[]>;
   getRelated: (id: number, relation: string) => Promise<any>;
 }
 

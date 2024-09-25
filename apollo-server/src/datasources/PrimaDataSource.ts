@@ -8,10 +8,10 @@ export enum DSType {
   Cuisine = "cuisine",
   Restaurant = "restaurant",
   Manager = "manager",
-  City = "city",
+  City = "city"
 }
 
-class PrismaDataSource<T> implements DataSource {
+class PrismaDataSource<T> implements DataSource<T> {
   private model: any;
   private readonly entity: string;
 
@@ -21,18 +21,18 @@ class PrismaDataSource<T> implements DataSource {
     }),
     loadMany: new DataLoader(
       (wheres: any[]) => {
-        return Promise.all(wheres.map((where) => this.findMany(where)));
+        return Promise.all(wheres.map(where => this.findMany(where)));
       },
-      { cacheKeyFn: JSON.stringify },
+      { cacheKeyFn: JSON.stringify }
     ),
     loadRelated: new DataLoader(
       (options: { id: number; relation: string }[]) => {
         return Promise.all(
-          options.map((option) => this.findRelated(option.id, option.relation)),
+          options.map(option => this.findRelated(option.id, option.relation))
         );
       },
-      { cacheKeyFn: JSON.stringify },
-    ),
+      { cacheKeyFn: JSON.stringify }
+    )
   };
 
   constructor(entity: DSType) {
@@ -42,7 +42,7 @@ class PrismaDataSource<T> implements DataSource {
 
   private async findOne(id: number): Promise<T> {
     console.log(
-      `[${this.entity}] Retrieving the instance with idendifier: ${id}`,
+      `[${this.entity}] Retrieving the instance with idendifier: ${id}`
     );
     try {
       return this.model.findUnique({ where: { id } });
@@ -59,7 +59,7 @@ class PrismaDataSource<T> implements DataSource {
 
   private async findMany(where?: any): Promise<T[]> {
     console.log(
-      `[${this.entity}] Retrieving the instance(s) with where clause:`,
+      `[${this.entity}] Retrieving the instance(s) with where clause:`
     );
     console.log(where || "No where clause provided");
     try {
@@ -77,7 +77,7 @@ class PrismaDataSource<T> implements DataSource {
 
   private async findRelated(id: number, relation: string): Promise<any> {
     console.log(
-      `[${this.entity}] Retrieving the related instance(s) of ${relation} from the instance with identifier: ${id}`,
+      `[${this.entity}] Retrieving the related instance(s) of ${relation} from the instance with identifier: ${id}`
     );
     try {
       return this.model.findUnique({ where: { id } })[relation]();
@@ -98,8 +98,8 @@ function throwError(message: string) {
   console.error(message);
   throw new GraphQLError(message, {
     extensions: {
-      code: "INTERNAL_SERVER_ERROR",
-    },
+      code: "INTERNAL_SERVER_ERROR"
+    }
   });
 }
 

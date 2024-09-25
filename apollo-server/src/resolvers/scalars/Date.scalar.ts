@@ -36,7 +36,7 @@ const ScalarDate = new GraphQLScalarType({
     }
     // Invalid hard-coded value (not an integer)
     return null;
-  },
+  }
 });
 
 export default ScalarDate;

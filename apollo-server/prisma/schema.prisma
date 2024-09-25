@@ -5,13 +5,12 @@ datasource db {
 
 generator client {
   provider = "prisma-client-js"
-  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
 }
 
 model City {
-  id          Int                                  @id @default(autoincrement())
+  id          Int          @id @default(autoincrement())
   name        String
-  postcode    String                               @unique()
+  postcode    String       @unique()
   latitude    Float
   longitude   Float
   restaurants Restaurant[]
