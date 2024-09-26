@@ -39,6 +39,16 @@ services:
       - ./what-to-do:/app/what-to-do
       - /app/what-to-do/node_modules
     ports:
+      - "8091:8081"
+
+  react-native-client:
+    build:
+      context: .
+      dockerfile: docker-configuration/react-native-client/Dockerfile
+    volumes:
+      - ./react-native-client:/app/react-native-client
+      - /app/react-native-client/node_modules
+    ports:
       - "8081:8081"
 
 volumes:

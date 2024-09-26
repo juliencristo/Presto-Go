@@ -1,9 +1,9 @@
-type Coordinates {
+type Coordinates @cacheControl(maxAge: 480) {
     latitude: Float!
     longitude: Float!
 }
 
-type City {
+type City @cacheControl(maxAge: 480) {
     id: Int!
     name: String!
     postcode: String!

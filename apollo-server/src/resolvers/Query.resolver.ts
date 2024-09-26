@@ -18,8 +18,11 @@ const Query: QueryResolvers = {
     cacheControl.setCacheHint({ maxAge: 480 });
     return sources.database.manager.getOne(id);
   },
-  cities: (parent, { where }, { sources }) =>
-    sources.database.city.getMany(where),
+  cities: (parent, { where }, { sources }, info) => {
+    const cacheControl = cacheControlFromInfo(info);
+    cacheControl.setCacheHint({ maxAge: 480 });
+    return sources.database.city.getMany(where);
+  },
   city: (parent, { id }, { sources }) => sources.database.city.getOne(id),
   cuisines: (parent, args, { sources }) => sources.database.cuisine.getMany(),
   cuisine: (parent, { id }, { sources }) => sources.database.cuisine.getOne(id)
