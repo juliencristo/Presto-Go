@@ -13,6 +13,8 @@
   "dependencies": {
     "@apollo/client": "^3.11.8",
     "@expo/metro-runtime": "~3.2.3",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/stack": "^6.4.1",
     "expo": "~51.0.28",
     "expo-dev-client": "~4.0.27",
     "expo-status-bar": "~1.12.1",

@@ -315,7 +315,55 @@ export type CitiesQuery = {
       latitude: number;
       longitude: number;
     };
+    restaurants?: Array<{ __typename?: "Restaurant"; id: number }> | null;
   }>;
+};
+
+export type CityQueryVariables = Exact<{
+  id: Scalars["Int"]["input"];
+}>;
+
+export type CityQuery = {
+  __typename?: "Query";
+  city?: {
+    __typename?: "City";
+    id: number;
+    name: string;
+    coordinates: {
+      __typename?: "Coordinates";
+      latitude: number;
+      longitude: number;
+    };
+    weather: {
+      __typename?: "Weather";
+      forecast: Array<{
+        __typename?: "Prediction";
+        condition: string;
+        date: any;
+        temperature: number;
+      } | null>;
+    };
+    restaurants?: Array<{
+      __typename?: "Restaurant";
+      name: string;
+      description: string;
+      cuisines?: Array<{ __typename?: "Cuisine"; label: string }> | null;
+    }> | null;
+  } | null;
+};
+
+export type MutationMutationVariables = Exact<{
+  id?: InputMaybe<Scalars["Int"]["input"]>;
+}>;
+
+export type MutationMutation = {
+  __typename?: "Mutation";
+  deleteCity?: {
+    __typename?: "City";
+    id: number;
+    name: string;
+    postcode: string;
+  } | null;
 };
 
 export const CitiesDocument = {
@@ -375,6 +423,16 @@ export const CitiesDocument = {
                       }
                     ]
                   }
+                },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "restaurants" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      { kind: "Field", name: { kind: "Name", value: "id" } }
+                    ]
+                  }
                 }
               ]
             }
@@ -384,3 +442,161 @@ export const CitiesDocument = {
     }
   ]
 } as unknown as DocumentNode<CitiesQuery, CitiesQueryVariables>;
+export const CityDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "City" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "id" } },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "Int" } }
+          }
+        }
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "city" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "id" },
+                value: { kind: "Variable", name: { kind: "Name", value: "id" } }
+              }
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                { kind: "Field", name: { kind: "Name", value: "name" } },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "coordinates" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "latitude" }
+                      },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "longitude" }
+                      }
+                    ]
+                  }
+                },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "weather" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "forecast" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "condition" }
+                            },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "date" }
+                            },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "temperature" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "restaurants" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      { kind: "Field", name: { kind: "Name", value: "name" } },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "description" }
+                      },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "cuisines" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "label" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+} as unknown as DocumentNode<CityQuery, CityQueryVariables>;
+export const MutationDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "mutation",
+      name: { kind: "Name", value: "Mutation" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "id" } },
+          type: { kind: "NamedType", name: { kind: "Name", value: "Int" } }
+        }
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "deleteCity" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "id" },
+                value: { kind: "Variable", name: { kind: "Name", value: "id" } }
+              }
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                { kind: "Field", name: { kind: "Name", value: "name" } },
+                { kind: "Field", name: { kind: "Name", value: "postcode" } }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+} as unknown as DocumentNode<MutationMutation, MutationMutationVariables>;

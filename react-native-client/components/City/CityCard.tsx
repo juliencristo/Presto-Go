@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, Pressable, Linking, StyleSheet } from "react-native";
-import { City } from "../graphql/types/graphql";
+
+import { City } from "../../graphql/types/graphql";
 
 const CityCard: React.FC<{ city: City }> = ({ city }) => {
   return (
@@ -33,7 +34,6 @@ const styles = StyleSheet.create({
     borderColor: "#DEDEDE",
     borderWidth: 1,
     padding: 16,
-    borderRadius: 12,
     flex: 1,
     justifyContent: "center"
   },

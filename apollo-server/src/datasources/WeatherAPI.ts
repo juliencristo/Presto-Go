@@ -77,6 +77,7 @@ class WeatherAPI extends RESTDataSource {
     path: string,
     requestOpts: AugmentedRequest<CacheOptions>
   ): ValueOrPromise<void> {
+    console.log(process.env.WEATHER_API_KEY);
     requestOpts.params.set("apikey", process.env.WEATHER_API_KEY);
   }
 }
