@@ -21,7 +21,10 @@ function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
         <Text>{restaurant.description}</Text>
         <View style={{ flexDirection: "row", gap: 5 }}>
           {restaurant?.cuisines?.map((cuisine: Cuisine) => (
-            <Text key={cuisine.id} style={{ backgroundColor: "#0AC2A6", padding: 5 }}>
+            <Text
+              key={cuisine.id}
+              style={{ backgroundColor: "#0AC2A6", padding: 5 }}
+            >
               {cuisine.label}
             </Text>
           ))}

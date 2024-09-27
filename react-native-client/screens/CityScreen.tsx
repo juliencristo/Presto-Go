@@ -1,4 +1,4 @@
-import {  useWindowDimensions, View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { useEffect, useMemo } from "react";
 
 import { City, Restaurant } from "../graphql/types/graphql";
@@ -43,9 +43,11 @@ function CityScreen({ route }: any) {
       >
         {city?.weather.forecast
           .slice(0, Math.floor(width / 100))
-          .map((prediction: any) => {
-            return <WeatherCard prediction={prediction} />;
-          })}
+          .map((prediction: any) => (
+            <View key={prediction.date}>
+              <WeatherCard prediction={prediction} />
+            </View>
+          ))}
       </View>
       <View
         style={{

@@ -1,5 +1,5 @@
 import React from "react";
-import {  FlatList, Text, SafeAreaView } from "react-native";
+import { FlatList, Text, SafeAreaView } from "react-native";
 
 import { Restaurant } from "../../graphql/types/graphql";
 

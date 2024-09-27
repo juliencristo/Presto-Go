@@ -36,6 +36,7 @@ export const GET_CITY = gql(`
         name
         description
         cuisines {
+          id
           label
         }
       }
