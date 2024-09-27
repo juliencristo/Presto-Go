@@ -11,15 +11,15 @@ import { DELETE_CITY, GET_CITIES, GET_CITY } from "../graphql/queries";
 
 export const useCities = () => {
   const [search, setSearch] = useState<string>(String());
-  const [getAll, getAllQuery] = useLazyQuery<{ cities: City[] }>(GET_CITIES);
-  const [getOne, getOneQuery] = useLazyQuery<{ city: City }>(GET_CITY);
-  const [deleteOne, deleteOneMutation] = useMutation(DELETE_CITY);
+  const [getAll, getAllResults] = useLazyQuery<{ cities: City[] }>(GET_CITIES);
+  const [getOne, getOneResults] = useLazyQuery<{ city: City }>(GET_CITY);
+  const [deleteOne, deleteOneResults] = useMutation(DELETE_CITY);
 
   const getCity = {
     execute: async (id: number) => {
       await getOne({ variables: { id } });
     },
-    results: getOneQuery
+    results: getOneResults
   };
 
   const getCities = {
@@ -35,7 +35,7 @@ export const useCities = () => {
         fetchPolicy: policy
       });
     },
-    results: getAllQuery,
+    results: getAllResults,
     search,
     setSearch
   };
@@ -52,7 +52,7 @@ export const useCities = () => {
         Alert.alert("La ville a correctement été supprimée.");
       }
     },
-    results: deleteOneMutation
+    results: deleteOneResults
   };
 
   useEffect(() => {
@@ -65,10 +65,10 @@ export const useCities = () => {
   }, [search]);
 
   useEffect(() => {
-    if (deleteOneMutation.data) {
+    if (deleteOneResults.data) {
       getCities.execute("network-only");
     }
-  }, [deleteOneMutation.data]);
+  }, [deleteOneResults.data]);
 
   return {
     getCities,

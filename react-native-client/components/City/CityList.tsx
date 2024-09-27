@@ -24,6 +24,7 @@ function CityList({
   return (
     <SafeAreaView style={styles.container}>
       <FlatList
+        style={{ height: 0  }}
         data={cities}
         renderItem={({ item }: { item: City }) => (
           <View style={{ flexDirection: "row" }}>

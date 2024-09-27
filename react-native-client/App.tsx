@@ -34,7 +34,11 @@ export default function App() {
               component={CityListScreen}
               options={{ title: "Liste des villes" }}
             />
-            <Stack.Screen name="City" component={CityScreen} />
+            <Stack.Screen
+              name="City"
+              component={CityScreen}
+              options={{ title: "Détails d'une ville" }}
+            />
           </Stack.Navigator>
         </NavigationContainer>
       </View>
