@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 
-import { Restaurant } from "../../graphql/types/graphql";
+import { Cuisine, Restaurant } from "../../graphql/types/graphql";
 
 function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
   return (
@@ -20,8 +20,8 @@ function RestaurantCard({ restaurant }: { restaurant: Restaurant }) {
       <View style={{ gap: 5 }}>
         <Text>{restaurant.description}</Text>
         <View style={{ flexDirection: "row", gap: 5 }}>
-          {restaurant?.cuisines?.map((cuisine: { label: string }) => (
-            <Text style={{ backgroundColor: "#0AC2A6", padding: 5 }}>
+          {restaurant?.cuisines?.map((cuisine: Cuisine) => (
+            <Text key={cuisine.id} style={{ backgroundColor: "#0AC2A6", padding: 5 }}>
               {cuisine.label}
             </Text>
           ))}
